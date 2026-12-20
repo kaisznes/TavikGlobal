@@ -271,6 +271,18 @@ html[data-perf=low]::before,[data-perf=low] body::before,[data-perf=low] body::a
 @keyframes pein{from{transform:translateX(120%) rotate(6deg);opacity:0}}
 .bh{position:relative;width:min(320px,100%);height:320px;overflow:hidden;border:1px dashed #4b8bbe;margin:10px auto;touch-action:manipulation}.bh span{position:absolute;font-size:28px;cursor:pointer;user-select:none}
 .pgc{display:block;text-decoration:none}
+
+/* ===== v3: menú, temas Aurora y Sakura ===== */
+.nl{overflow-x:auto;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}.nl a{transition:transform .3s,border-color .3s}.nl a:hover{transform:translateY(-2px)}
+@media(max-width:700px){[data-theme=python] .nl a::before,[data-theme=python] .nl a::after{content:none}}
+@keyframes aur{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+[data-theme=aurora]{--desk:#070913;--sheet:rgba(255,255,255,.06);--ink:#eef2ff;--mut:#9aa6c8;--line:rgba(255,255,255,.14);--sh:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);--a1:#7c5cff66;--a2:#19e3c255}
+[data-theme=aurora] body{background:linear-gradient(120deg,#070913,#0d1535,#0a2a2f,#160d33);background-size:300% 300%;animation:aur 24s ease infinite}[data-theme=aurora] .inv{filter:invert(1)}
+[data-theme=sakura]{--desk:#f7e9ee;--sheet:#fffafb;--ink:#3b2430;--mut:#9a6f80;--line:#efcbd6;--sh:0 1px 1px rgba(120,40,70,.06),0 12px 30px rgba(214,100,140,.18);--a1:#ff9ec066;--a2:#ffd6a855}
+[data-theme=aurora] .sheet{backdrop-filter:blur(14px);border-radius:18px}[data-theme=sakura] .sheet{border-radius:16px}
+[data-theme=aurora] .sheet,[data-theme=sakura] .sheet{transition:transform .35s cubic-bezier(.2,1.2,.4,1)}[data-theme=aurora] .sheet:hover,[data-theme=sakura] .sheet:hover{transform:translateY(-4px)}
+[data-theme=aurora]::before,[data-theme=sakura]::before{opacity:1}
+[data-perf=low][data-theme=aurora] body{animation:none}
 </style>
 </head>
 <body>
@@ -848,7 +860,7 @@ applyP();load();
    ZONA EDITABLE 1 · PÁGINAS  (copia la plantilla comentada, pégala debajo y rellénala)
    ===================================================================== */
 const PAGINAS=[
- {cat:'Bot de WhatsApp',n:'TAVIK Bot · Guía y comandos',d:'Comandos, nuevos diálogos, personalización y animaciones del bot.',u:'index-bot-whatsapp.html'},
+ {cat:'Bot de WhatsApp',n:'TAVIK Bot · Guía y comandos',d:'Comandos, nuevos diálogos, personalización y animaciones del bot.',u:'https://kaisznes.github.io/TavikBot/'},
  // {cat:'Categoría',n:'Nombre de la página',d:'Qué es en una línea',u:'archivo.html'},
 ];
 /* =====================================================================
@@ -861,7 +873,7 @@ const TEXTOS=[
 /* ===================== FIN DE LAS ZONAS EDITABLES ===================== */
 PGS.push('paginas');PT.paginas='Páginas';
 function pgsRender(){const C={};PAGINAS.forEach(p=>(C[p.cat]=C[p.cat]||[]).push(p));const L=TEXTOS.slice().reverse();
- $('#pgs').innerHTML=Object.entries(C).map(([c,a])=>`<h3 style="margin:18px 0 10px"># ${esc(c)}</h3><div class="two">${a.map(p=>`<a class="sheet pgc" href="${esc(p.u)}"><h3>${esc(p.n)}</h3><p class="mut">${esc(p.d)}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin:18px 0 10px"># Textos</h3><div class="sheet"><p class="out">${L[0]?esc(L[0].t):'Aún no hay textos.'}</p><div class="btns"><button class="btn" id="hist">Ver historial</button></div></div>`;
+ $('#pgs').innerHTML=Object.entries(C).map(([c,a])=>`<h3 style="margin:18px 0 10px"># ${esc(c)}</h3><div class="two">${a.map(p=>`<a class="sheet pgc" href="${esc(p.u)}"${/^http/.test(p.u)?' target="_blank" rel="noopener"':''}><h3>${esc(p.n)}</h3><p class="mut">${esc(p.d)}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin:18px 0 10px"># Textos</h3><div class="sheet"><p class="out">${L[0]?esc(L[0].t):'Aún no hay textos.'}</p><div class="btns"><button class="btn" id="hist">Ver historial</button></div></div>`;
  $('#hist').onclick=()=>open(`<h2>Historial</h2><div style="max-height:55vh;overflow:auto">${L.map(x=>`<p class="mut" style="margin-top:10px">${esc(x.f)}</p><p>${esc(x.t)}</p>`).join('')||'<p class="mut">Vacío.</p>'}</div><div class="acts"><button class="btn" data-close>Cerrar</button></div>`)}
 pgsRender();
 /* ===== Python v2: inclinación aleatoria + errores en terminal ===== */
@@ -879,6 +891,82 @@ GM.bugs=()=>{const b=$('#gbox');let s=0,v=3,iv;b.innerHTML=`<p class="mut">Bugs:
 GM.output=()=>{const b=$('#gbox'),Q=[['print(len("tavik"))','5',['4','6']],['print(2**3)','8',['6','9']],['print("a"*3)','aaa',['a3','Error']],['print([1,2,3][-1])','3',['1','Error']],['print(type(3.0))',"<class 'float'>",["<class 'int'>","<class 'str'>"]],['print(bool([]))','False',['True','None']],['print("vark"[::-1])','krav',['vark','Error']]].sort(()=>Math.random()-.5).slice(0,5);let i=0,sc=0;
  const nx=()=>{if(i>=Q.length){b.innerHTML=`<p class="out">${sc}/${Q.length} correctas. >>> exit()</p>`;return}const [c,r,w]=Q[i],o=[r,...w].sort(()=>Math.random()-.5);b.innerHTML=`<p class="mut">¿Qué imprime? (${i+1}/${Q.length})</p><pre class="out">${esc(c)}</pre><div class="btns">${o.map(x=>`<button class="btn" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
   b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{if(x.dataset.o===r)sc++;toast(x.dataset.o===r?'>>> True':'>>> False  # era '+r);i++;nx()})};nx()};
+
+/* =====================================================================
+   ZONA EDITABLE 3 · PREGUNTAS PROPIAS DE PYTHON (se mezclan con las automáticas)
+   d: 0 Principiante · 1 Intermedio · 2 Experimentado · 3 Programador
+   ===================================================================== */
+const MIS_PREGUNTAS=[
+ // {d:0,c:'print(1+1)',a:'2',w:['3','11','Error']},
+];
+/* ================== FIN ZONA EDITABLE 3 ================== */
+TH.push('aurora','sakura');SEG[0][2].push(['aurora','Aurora'],['sakura','Sakura']);
+const PYL=['Principiante','Intermedio','Experimentado','Programador'],PYR=['Aprendiz','Scripter','Pythonista','Maestro de la serpiente'];
+const pyr=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),PWD=['tavik','vark','bot','python','palito','codigo','pizza','cafe'],PLS=(n,a,b)=>Array.from({length:n},()=>pyr(a,b)),pyf=l=>'['+l.join(', ')+']';
+const PYG=[
+ [()=>{const a=pyr(2,9),b=pyr(2,9);return[`print(${a} + ${b})`,a+b]},
+  ()=>{const w=pick(PWD);return[`print(len("${w}"))`,w.length]},
+  ()=>{const w=pick(PWD),n=pyr(2,4);return[`print("${w[0]}" * ${n})`,w[0].repeat(n)]},
+  ()=>{const a=pyr(10,50),b=pyr(2,5);return[`print(${a} // ${b})`,Math.floor(a/b)]},
+  ()=>{const a=pyr(2,5),b=pyr(2,4);return[`print(${a} ** ${b})`,a**b]},
+  ()=>{const w=pick(PWD);return[`print("${w}".upper())`,w.toUpperCase()]}],
+ [()=>{const w=pick(PWD),i=pyr(0,2),j=pyr(3,w.length);return[`print("${w}"[${i}:${j}])`,w.slice(i,j)]},
+  ()=>{const l=PLS(4,1,9);return[`l = ${pyf(l)}\nprint(sum(l))`,l.reduce((x,y)=>x+y)]},
+  ()=>{const l=PLS(4,1,20);return[`l = ${pyf(l)}\nprint(max(l) - min(l))`,Math.max(...l)-Math.min(...l)]},
+  ()=>{const a=pyr(10,40),b=pyr(3,7);return[`print(${a} % ${b})`,a%b]},
+  ()=>{const a=pyr(1,3),b=pyr(7,12),c=pyr(2,3),r=[];for(let x=a;x<b;x+=c)r.push(x);return[`print(list(range(${a}, ${b}, ${c})))`,pyf(r)]},
+  ()=>{const l=PLS(3,1,9),x=pyr(1,9);return[`l = ${pyf(l)}\nl.append(${x})\nprint(l[-1], len(l))`,x+' 4']}],
+ [()=>{const n=pyr(3,6),k=pyr(2,4);let t=0;for(let x=0;x<n;x++)t+=x*k;return[`print(sum([x * ${k} for x in range(${n})]))`,t]},
+  ()=>{const l=PLS(6,1,9);return[`l = ${pyf(l)}\nprint([x for x in l if x % 2 == 0])`,pyf(l.filter(x=>x%2==0))]},
+  ()=>{const l=PLS(4,1,9);return[`l = ${pyf(l)}\nprint(sorted(l)[1])`,[...l].sort((x,y)=>x-y)[1]]},
+  ()=>{const w=pick(PWD),n=pyr(1,3);return[`print("-".join("${w}"[:${n+1}]))`,w.slice(0,n+1).split('').join('-')]},
+  ()=>{const a=PLS(3,1,5),b=PLS(3,1,5);return[`print(sum(x * y for x, y in zip(${pyf(a)}, ${pyf(b)})))`,a.reduce((t,x,i)=>t+x*b[i],0)]},
+  ()=>{const w=pick(PWD),k=w.slice(0,2);return[`print({c: "${w}".count(c) for c in "${k}"})`,'{'+[...new Set(k)].map(c=>`'${c}': ${[...w].filter(z=>z===c).length}`).join(', ')+'}']}],
+ [()=>{const a=pyr(3,9),b=pyr(2,4);return[`print(-${a} // ${b})`,Math.floor(-a/b)]},
+  ()=>{const a=pyr(3,9),b=pyr(2,4);return[`print(-${a} % ${b})`,((-a%b)+b)%b]},
+  ()=>{const a=pyr(5,30),b=pyr(5,30);return[`print(${a} & ${b}, ${a} ^ ${b})`,(a&b)+' '+(a^b)]},
+  ()=>{const n=pyr(3,6);let t=1;for(let i=2;i<=n;i++)t*=i;return[`def f(n):\n    return 1 if n < 2 else n * f(n - 1)\nprint(f(${n}))`,t]},
+  ()=>{const a=pyr(2,5)*3;return[`print(bin(${a}))`,'0b'+a.toString(2)]},
+  ()=>{const l=PLS(4,0,3),B=x=>x?'True':'False';return[`l = ${pyf(l)}\nprint(any(l), all(l))`,B(l.some(x=>x))+' '+B(l.every(x=>x))]}]
+];
+const PYX=a=>{a=String(a);let c;
+ if(/^-?\d+$/.test(a)){const n=+a;c=[n+1,n-1,n+2,n*2,n-3,n+10]}
+ else if(/^-?\d+ -?\d+$/.test(a)){const [x,y]=a.split(' ').map(Number);c=[`${x+1} ${y}`,`${x} ${y+1}`,`${y} ${x}`]}
+ else if(/^(True|False) (True|False)$/.test(a))c=['True True','False False','False True','True False'];
+ else if(a[0]==='['){const t=a.slice(1,-1).split(', ');c=[pyf([...t].reverse()),pyf(t.slice(1)),pyf(t.concat(t[0])),'Error']}
+ else if(a[0]==='{')c=['Error','None',a.replace(/\d+/g,m=>+m+1)];
+ else c=[[...a].reverse().join(''),'Error','None',a+a[0],a===a.toLowerCase()?a.toUpperCase():a.toLowerCase()];
+ return [...new Set(c.map(String))].filter(x=>x&&x!==a).sort(()=>Math.random()-.5).concat(['Error','None','0']).filter((x,i,r)=>x!==a&&r.indexOf(x)===i).slice(0,3)};
+const PYC=[
+ [0,()=>{const n=pyr(3,6);return[`for i in ___(${n}):\n    print(i)`,'range',['len','list','sum']]}],
+ [0,()=>{const w=pick(PWD);return[`nombre = "${w}"\n___(nombre)`,'print',['input','def','len']]}],
+ [1,()=>{const x=pyr(1,9);return[`l = []\nl.___(${x})`,'append',['add','push','insert']]}],
+ [1,()=>{const k=pyr(2,5);return[`def doble(x):\n    ___ x * ${k}`,'return',['print','yield','def']]}],
+ [2,()=>{const k=pyr(2,5);return[`f = ___ x: x + ${k}\nprint(f(1))`,'lambda',['def','fn','func']]}],
+ [2,()=>[`for i, v in ___(["a", "b"]):\n    print(i, v)`,'enumerate',['range','zip','iter']]],
+ [3,()=>[`def gen():\n    for i in range(3):\n        ___ i`,'yield',['return','break','await']]],
+ [3,()=>[`def suma(*___):\n    return sum(args)`,'args',['kwargs','self','list']]],
+ [3,()=>[`with open("a.txt") ___ f:\n    t = f.read()`,'as',['in','is','to']]]];
+const pymk=(mode,d,L)=>{if(mode==='cp'){const [c,a,w]=pick(PYC.filter(x=>x[0]<=d))[1]();return{c,a,o:[a,...w]}}
+ const cu=MIS_PREGUNTAS.filter(x=>x.d===d);if(cu.length&&Math.random()<.25){const q=pick(cu);return{c:q.c,a:q.a,o:[q.a,...q.w]}}
+ const D=(d<3&&Math.random()<(L-1)*.12)?d+1:d,[c,a]=pick(PYG[D])();return{c,a:String(a),o:[String(a),...DIS(a)]}};
+function pyQuiz(mode){const b=$('#gbox'),key=d=>mode+d,tt={out:'¿Qué imprime?',vf:'¿Es correcto lo que imprime?',cp:'Completa el código.'}[mode];
+ const menu=()=>{b.innerHTML=`<p class="mut">${tt} Elige dificultad:</p><div class="btns">${PYL.map((x,i)=>`<button class="btn" data-d="${i}">${x}</button>`).join('')}</div>`;b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>lv(+x.dataset.d))};
+ const lv=d=>{const u=jget('tk_pyl',{})[key(d)]||1;b.innerHTML=`<p class="mut">${PYL[d]}</p><div class="btns">${[1,2,3,4,5].map(n=>`<button class="btn" data-l="${n}"${n>u?' disabled style="opacity:.4"':''}>Nivel ${n}${n===4?' (20)':''}</button>`).join('')}</div><div class="btns"><button class="btn ghost" id="bk">Atrás</button></div>`;b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>run(d,+x.dataset.l));$('#bk').onclick=menu};
+ const run=(d,L)=>{const N=L===4?20:5,seen=new Set(),Q=[];for(let t=0;Q.length<N&&t<300;t++){const q=pymk(mode,d,L);if(!seen.has(q.c)){seen.add(q.c);Q.push(q)}}
+  let i=0,sc=0,st=0;
+  const nx=()=>{if(i>=Q.length){const ok=sc>=Math.ceil(Q.length*.6),U=jget('tk_pyl',{});if(ok&&L<5&&(U[key(d)]||1)<=L){U[key(d)]=L+1;jset('tk_pyl',U)}
+    b.innerHTML=`<p class="out">${sc}/${Q.length} · ${ok?PYR[d]+' 🐍':'Traceback: casi'}</p><div class="btns"><button class="btn" id="re">Reintentar (preguntas nuevas)</button>${ok&&L<5?`<button class="btn" id="nl">Nivel ${L+1}</button>`:''}<button class="btn ghost" id="mn">Menú</button></div>`;
+    $('#re').onclick=()=>run(d,L);const n=$('#nl');if(n)n.onclick=()=>run(d,L+1);$('#mn').onclick=menu;return}
+   const q=Q[i],cl=Math.random()<.5,sh=cl?q.a:q.o[1+pyr(0,q.o.length-2)],opts=mode==='vf'?['Verdadero','Falso']:[...q.o].sort(()=>Math.random()-.5);
+   b.innerHTML=`<p class="mut">${PYL[d]} · Nivel ${L} · ${i+1}/${Q.length}${st>1?' · 🔥'+st:''}</p><pre class="out">${esc(q.c)}${mode==='vf'?'\n# → '+esc(sh):''}</pre><div class="btns">${opts.map(x=>`<button class="btn" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+   b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const v=x.dataset.o,ok=mode==='vf'?(v==='Verdadero')===(sh===q.a):v===q.a;ok?(sc++,st++):st=0;toast(ok?'>>> True':'>>> False  # era '+q.a);i++;nx()})};
+  nx()};
+ menu()}
+GM.output=()=>pyQuiz('out');GM.vf=()=>pyQuiz('vf');GM.completa=()=>pyQuiz('cp');GT.push(['vf','✅','V o pyf'],['completa','🧩','Completa']);
+/* partículas de Aurora y Sakura */
+setInterval(()=>{if(!['aurora','sakura'].includes(P.theme)||!P.anim||document.hidden||document.documentElement.dataset.perf==='low'||$$('.pyt').length>14)return;const s=document.createElement('span'),k=P.theme==='sakura';s.className='pyt';s.textContent=k?pick(['🌸','✿','❀']):pick(['✦','✧','·']);s.style.cssText=`left:${Math.random()*96}vw;font-size:${10+Math.random()*12}px;color:${k?'#f29bb8':pick(['#7c5cff','#19e3c2','#9ab6ff'])};font-family:system-ui`;document.body.appendChild(s);
+ s.animate(k?[{transform:'translate(0,-5vh) rotate(0)',opacity:0},{opacity:.85,offset:.1},{transform:`translate(${Math.random()*160-80}px,105vh) rotate(${Math.random()*360}deg)`,opacity:.6}]:[{transform:'translateY(105vh)',opacity:0},{opacity:.8,offset:.2},{transform:'translateY(-10vh)',opacity:0}],{duration:9000+Math.random()*7000,easing:'linear'}).onfinish=()=>s.remove()},900);
 </script>
 </body>
 </html>
