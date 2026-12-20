@@ -3,7 +3,10 @@ TAVIK HUB · tu página de proyectos
 
 ARCHIVOS
   index.html       La página (no hace falta tocarla).
-  proyectos.json   Aquí agregas y editas tus proyectos.
+  proyectos.json   Aquí agregas y editas tus proyectos, tu perfil y lo que dice Vark.
+  img/logo.png     La cara seria de Tavik (logo, favicon).
+  img/vark.png     Tu OC, que sale en el perfil.
+  (sube también la carpeta img)
 
 CÓMO PUBLICARLA (gratis)
   1. En GitHub crea un repositorio llamado  kaisznes.github.io
@@ -54,3 +57,23 @@ CAMBIAR TU NOMBRE, FRASES, BIO Y ENLACES
 ATAJOS
   /      buscar          Esc    cerrar una hoja
   Cada proyecto tiene enlace directo:  tu-pagina/#tavikbot
+
+
+PERFIL Y DIÁLOGO DE VARK  (en proyectos.json > perfil)
+  autor          Tu nombre (Vark).
+  nombre         La marca (Tavik).
+  ficha          Las filas de la tarjeta: [["Nombre","Vark"], ["Marca","Tavik"]]
+  hago           Las 4 tarjetas de "Lo que hago". "filtro" es el tipo de proyecto
+                 que cuenta y filtra (Bot, App, Herramienta).
+  idle           Frases cortas que Vark dice solo en el globo.
+  curiosidades   Frases al azar (botón "Cuéntame algo" y al tocar a Vark).
+  dialogos       La conversación. Cada nodo tiene:
+                   "t": el texto (usa {n}, {bots}, {apps} para números reales)
+                   "m": el movimiento de Vark (salto, tiembla, gira, aplasta, asiente)
+                   "o": los botones [["Texto del botón","nodo-destino"], ...]
+                 Los destinos especiales son: @proyectos, @tema, @ajustes.
+                 Para crear una conversación nueva, agrega un nodo y enlázalo
+                 desde un botón de otro nodo.
+
+ATAJOS
+  Ctrl + K   Paleta de comandos (proyectos, tema, ajustes...).

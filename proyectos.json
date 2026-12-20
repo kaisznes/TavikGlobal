@@ -1,15 +1,200 @@
 {
   "perfil": {
     "nombre": "Tavik",
+    "autor": "Vark",
     "frases": [
       "Bots, apps y experimentos hechos a mano.",
       "Todo lo que construyo vive aquí.",
       "Cada proyecto, una hoja nueva."
     ],
-    "bio": "Construyo bots de WhatsApp, reproductores de música y herramientas que uso todos los días. Esta página reúne todo en un solo lugar y se actualiza sola con mi GitHub.",
+    "bio": "Soy Vark. Detrás de la marca Tavik hago bots de WhatsApp, reproductores de música y herramientas.",
     "links": [
-      { "t": "GitHub", "u": "https://github.com/kaisznes" }
-    ]
+      {
+        "t": "GitHub",
+        "u": "https://github.com/kaisznes"
+      }
+    ],
+    "ficha": [
+      [
+        "Nombre",
+        "Vark"
+      ],
+      [
+        "Marca",
+        "Tavik"
+      ],
+      [
+        "Hace",
+        "Bots, música y herramientas"
+      ],
+      [
+        "Vive en",
+        "GitHub, sin servidor"
+      ],
+      [
+        "Estado",
+        "Construyendo algo nuevo"
+      ]
+    ],
+    "hago": [
+      {
+        "icono": "🤖",
+        "titulo": "Bots",
+        "texto": "Automatizan WhatsApp: stickers, descargas y juegos.",
+        "filtro": "Bot"
+      },
+      {
+        "icono": "🎧",
+        "titulo": "Música",
+        "texto": "Reproductores que se instalan y siguen sonando.",
+        "filtro": "App"
+      },
+      {
+        "icono": "🛠",
+        "titulo": "Herramientas",
+        "texto": "Utilidades pequeñas que resuelven cosas del día.",
+        "filtro": "Herramienta"
+      },
+      {
+        "icono": "✦",
+        "titulo": "Lo que venga",
+        "texto": "Cada proyecto nuevo se suma solo a esta página."
+      }
+    ],
+    "idle": [
+      "Psst… toca mi cara.",
+      "¿Ya probaste el modo Tinta?",
+      "Prueba Ctrl + K.",
+      "¿Seguimos hablando?"
+    ],
+    "curiosidades": [
+      "Mi cara es un círculo y la marca tiene una cara seria. Sí, hay un patrón.",
+      "Si algo no funciona, lo apago y lo prendo. Si sigue igual, culpo al caché.",
+      "Tavik Music tiene mezclador de dos decks. Sí, me emocioné.",
+      "El bot hace stickers, descargas y juegos. Todavía no me hace el desayuno.",
+      "Soy un dibujo de palito, pero tengo muchos repositorios.",
+      "Cada hoja de esta página es un proyecto. Algunas están arrugadas, pero funcionan."
+    ],
+    "dialogos": {
+      "inicio": {
+        "t": "Hola, soy Vark. Detrás de Tavik hay un palito con la cabeza en círculo. Ese soy yo.",
+        "m": "salto",
+        "o": [
+          [
+            "¿Qué es Tavik?",
+            "tavik"
+          ],
+          [
+            "¿Qué haces?",
+            "hago"
+          ],
+          [
+            "Enséñame tus proyectos",
+            "@proyectos"
+          ],
+          [
+            "Cuéntame algo",
+            "curio"
+          ]
+        ]
+      },
+      "tavik": {
+        "t": "Tavik es mi marca. Esa cara seria de la esquina es su firma: si la ves en un bot, un reproductor o una herramienta, lo hice yo.",
+        "m": "asiente",
+        "o": [
+          [
+            "¿Por qué esa cara?",
+            "cara"
+          ],
+          [
+            "¿Qué haces?",
+            "hago"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      },
+      "cara": {
+        "t": "Porque un bot no sonríe hasta que funciona. Cuando funciona sigue igual de serio, pero por dentro celebra.",
+        "m": "aplasta",
+        "o": [
+          [
+            "Jaja, otra más",
+            "curio"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      },
+      "hago": {
+        "t": "Hago bots de WhatsApp, reproductores de música y herramientas para mi día a día. Ahora mismo hay {n} proyectos en esta página: {bots} bots y {apps} apps.",
+        "m": "salto",
+        "o": [
+          [
+            "Enséñamelos",
+            "@proyectos"
+          ],
+          [
+            "¿Algo más?",
+            "mas"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      },
+      "mas": {
+        "t": "Todo vive en GitHub, gratis y sin servidor. Lo que haga mañana aparece aquí solo: basta con crear el repositorio.",
+        "m": "asiente",
+        "o": [
+          [
+            "¿Cómo lo agrego yo?",
+            "agregar"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      },
+      "agregar": {
+        "t": "En proyectos.json pongo una línea con el nombre del repositorio y la hoja aparece. También puedo usar el modo editor desde Personalizar.",
+        "m": "asiente",
+        "o": [
+          [
+            "Abrir Personalizar",
+            "@ajustes"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      },
+      "curio": {
+        "t": "@random",
+        "m": "gira",
+        "o": [
+          [
+            "Otra más",
+            "curio"
+          ],
+          [
+            "Cambiar de tema",
+            "@tema"
+          ],
+          [
+            "Volver",
+            "inicio"
+          ]
+        ]
+      }
+    }
   },
   "github": {
     "usuario": "kaisznes",
@@ -35,7 +220,12 @@
         "Juegos, relaciones y diversión",
         "Moderación y administración de grupos"
       ],
-      "etiquetas": ["WhatsApp", "Node.js", "Python", "Termux"]
+      "etiquetas": [
+        "WhatsApp",
+        "Node.js",
+        "Python",
+        "Termux"
+      ]
     },
     {
       "id": "tavikmusic",
@@ -55,7 +245,11 @@
         "Buscador de música gratis (Creative Commons)",
         "Video en portadas y perfil, temas y estadísticas"
       ],
-      "etiquetas": ["PWA", "JavaScript", "Música"]
+      "etiquetas": [
+        "PWA",
+        "JavaScript",
+        "Música"
+      ]
     }
   ]
 }

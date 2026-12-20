@@ -6,6 +6,7 @@
 <title>Tavik · Proyectos</title>
 <meta name="description" content="Todos los proyectos de Tavik: bots, apps y experimentos.">
 <meta name="theme-color" content="#e9e9e9">
+<link rel="icon" href="img/logo.png"><link rel="apple-touch-icon" href="img/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
 :root{--desk:#e9e9e9;--sheet:#fff;--ink:#000;--mut:#666;--line:#d4d4d4;--sh:0 1px 1px rgba(0,0,0,.07),0 10px 28px rgba(0,0,0,.1);--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--type:'Courier Prime','Courier New',monospace;--disp:var(--serif);--body:var(--sans);--pad:22px;--gap:22px}
@@ -14,7 +15,7 @@
 [data-dens=tight]{--pad:15px;--gap:14px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--desk);color:var(--ink);font:400 16px/1.6 var(--body);min-height:100vh;padding:env(safe-area-inset-top) 0 90px;transition:background .5s,color .5s;overflow-x:hidden}
+body{background:var(--desk);color:var(--ink);font:400 16px/1.6 var(--body);min-height:100vh;padding:calc(56px + env(safe-area-inset-top)) 0 90px;transition:background .5s,color .5s;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 [data-theme=ink] body::before{mix-blend-mode:screen;opacity:.07}
 [data-grain=off] body::before{display:none}
@@ -27,7 +28,7 @@ button,input,select{font:inherit;color:inherit}
 .fl:nth-child(1){left:6%;top:12%}.fl:nth-child(2){right:8%;top:20%;animation-duration:23s;width:64px;height:88px}.fl:nth-child(3){left:14%;top:62%;animation-duration:26s}.fl:nth-child(4){right:12%;top:70%;animation-duration:20s}.fl:nth-child(5){left:48%;top:8%;animation-duration:29s;width:52px;height:70px}
 @keyframes drift{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(40px,-60px) rotate(10deg)}}
 [data-float=off] .fl{display:none}
-.hero{padding:clamp(48px,11vw,110px) 0 28px}
+.hero{padding:clamp(30px,8vw,80px) 0 28px;display:flex;gap:30px;align-items:center;justify-content:space-between;position:relative}.hl{min-width:0}
 h1{font:400 clamp(72px,19vw,200px)/.88 var(--disp);letter-spacing:-.03em}
 h1 .l{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(60%) rotate(6deg);filter:blur(6px)}}
@@ -41,7 +42,7 @@ h1 .l{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .stats div{background:var(--sheet);box-shadow:var(--sh);padding:12px 18px;border-radius:3px;min-width:104px}
 .stats b{display:block;font:400 34px/1 var(--disp)}.stats span{font-size:.82rem;color:var(--mut)}
 .bar{position:relative;top:0;z-index:40;margin:26px -18px 24px;padding:12px 18px;background:var(--desk);border-bottom:1px solid var(--line)}
-@media(min-width:760px){.bar{position:sticky}}
+@media(min-width:760px){.bar{position:sticky;top:52px}}
 .bar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .srch{flex:1 1 220px;background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:10px 14px;box-shadow:var(--sh)}
 .btn{background:var(--ink);color:var(--sheet);border:1px solid var(--ink);border-radius:3px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,opacity .2s}
@@ -95,20 +96,75 @@ footer a{cursor:pointer;text-decoration:underline}
 [data-anim=off] *{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}
 [data-anim=off] .ul path{stroke-dashoffset:0}
 @media print{.bar,.fl,#ebar,.eb,footer a,#prog{display:none!important}body{background:#fff;color:#000}body::before{display:none}.card{opacity:1!important;transform:none!important;box-shadow:none;border:1px solid #000;break-inside:avoid}}
+
+.sheet{background-color:var(--sheet)}
+[data-paper=dots] .sheet{background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:16px 16px}
+[data-paper=grid] .sheet{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px}
+[data-size=s] body{font-size:14.5px}[data-size=l] body{font-size:18.5px}
+[data-theme=ink] .inv{filter:invert(1)}
+#nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:12px;padding:calc(7px + env(safe-area-inset-top)) 16px 7px;background:color-mix(in srgb,var(--desk) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;font:400 24px/1 var(--disp);flex:none}.brand img{height:30px}
+.nl{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}
+.nl a{cursor:pointer;padding:4px 10px;border-bottom:2px solid transparent;white-space:nowrap;font-size:.92rem}.nl a.on{border-color:var(--ink)}
+.nr{display:flex;gap:6px;flex:none}.nr .ic{padding:6px 10px;font-size:.85rem}
+@media(max-width:560px){.brand span{display:none}}
+.mark{width:clamp(130px,24vw,250px);flex:none;transform:translate(var(--mx,0),var(--my,0)) rotate(var(--mr,0deg));transition:transform .25s}
+.mark img{width:100%;display:block;animation:sq 7s infinite;transform-origin:50% 55%}
+@keyframes sq{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.8)}}
+@media(max-width:620px){.mark{position:absolute;right:0;top:20px;width:92px}}
+#intro{position:fixed;inset:0;z-index:300;background:var(--sheet);display:flex;align-items:center;justify-content:center;animation:lift .9s 1.3s cubic-bezier(.7,0,.2,1) forwards}
+#intro img{width:min(46vw,200px);animation:pop 1s both}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
+@keyframes lift{to{transform:translateY(-102%)}}
+section[id],.bar{scroll-margin-top:60px}
+.perfil{margin-top:64px}.ph h2,.perfil h2{font:400 clamp(40px,8vw,64px)/1 var(--disp)}.ph p{margin:6px 0 20px}
+.pgrid{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:var(--gap);align-items:stretch}
+@media(max-width:720px){.pgrid{grid-template-columns:1fr}}
+.ficha{display:flex;flex-direction:column;gap:10px}.ficha h3{font:400 34px/1 var(--disp)}
+.oc{position:relative;padding-top:54px;max-width:270px;width:100%;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.oc img{display:block;width:100%;transform-origin:50% 100%;transform:perspective(700px) rotateY(var(--ocx,0deg)) rotateX(var(--ocy,0deg));transition:transform .2s;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.bub{position:absolute;top:0;left:50%;max-width:92%;transform:translateX(-50%) scale(.85);opacity:0;background:var(--sheet);border:1.5px solid var(--ink);border-radius:10px;padding:5px 12px;font-size:.82rem;line-height:1.3;text-align:center;transition:.3s;pointer-events:none;z-index:2}
+.bub::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--sheet);border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg)}
+.bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.fk div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:6px 0;font-size:.86rem}.fk span{color:var(--mut)}.fk b{font-weight:500;text-align:right}
+.m-salto{animation:salto .7s}@keyframes salto{30%{transform:translateY(-28px) scale(1.03,.97)}60%{transform:translateY(0) scale(1.04,.94)}80%{transform:translateY(-6px)}}
+.m-tiembla{animation:tiembla .5s}@keyframes tiembla{20%,60%{transform:translateX(-8px) rotate(-2deg)}40%,80%{transform:translateX(8px) rotate(2deg)}}
+.m-gira{animation:gira .9s cubic-bezier(.5,0,.2,1)}@keyframes gira{to{transform:rotateY(360deg)}}
+.m-aplasta{animation:aplasta .6s}@keyframes aplasta{40%{transform:scale(1.1,.78)}70%{transform:scale(.96,1.05)}}
+.m-asiente{animation:asiente .7s}@keyframes asiente{30%{transform:rotate(-5deg) translateY(4px)}60%{transform:rotate(3deg)}}
+.dlg{display:flex;flex-direction:column;min-height:300px}
+.dtag{display:inline-block;align-self:flex-start;border:1px solid var(--ink);padding:0 10px;border-radius:2px;margin-bottom:12px;font-size:.82rem}
+#dtxt{font:400 clamp(22px,3.4vw,32px)/1.22 var(--disp);min-height:4.8em}.hint{margin-top:auto;padding-top:22px;color:var(--mut);font-size:.85rem}
+#dtxt.t::after{content:"";display:inline-block;width:2px;height:.9em;background:var(--ink);margin-left:3px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.ops .btn{padding:7px 14px;font-size:.9rem}
+.hago{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--gap);margin-top:var(--gap)}
+.hc{cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .3s}.hc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.hc .ico{font-size:30px;filter:grayscale(1)}.hc h3{font:400 28px/1 var(--disp)}.hc p{color:var(--mut);font-size:.92rem;flex:1}.hc b{font-weight:500;font-size:.85rem;border-top:1px solid var(--line);padding-top:8px}
+.pal{width:100%;max-width:520px;margin-top:12vh;animation:turn .4s cubic-bezier(.2,.8,.2,1)}#pal{align-items:flex-start}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 4px;font-size:1.1rem;outline:0}
+.pi{display:flex;justify-content:space-between;gap:10px;padding:10px 8px;cursor:pointer;border-radius:3px}.pi.on,.pi:hover{background:var(--ink);color:var(--sheet)}.pi span{opacity:.6}
+#cur,#rg{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;mix-blend-mode:difference;display:none}
+#cur{width:8px;height:8px;margin:-4px;background:#fff}#rg{width:34px;height:34px;margin:-17px;border:1.5px solid #fff;transition:width .2s,height .2s,margin .2s}#rg.h{width:54px;height:54px;margin:-27px}
+[data-cursor=on] #cur,[data-cursor=on] #rg{display:block}
+@media(pointer:fine){[data-cursor=on],[data-cursor=on] *{cursor:none!important}}@media(pointer:coarse){#cur,#rg{display:none!important}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
+<nav id="nav"><a class="brand" data-go="top"><img class="inv" src="img/logo.png" alt="Logo de Tavik"><span>Tavik</span></a>
+ <div class="nl"><a data-go="proyectos">Proyectos</a><a data-go="perfil">Perfil</a><a data-go="hago">Lo que hago</a></div>
+ <div class="nr"><button class="ic" id="kbtn" title="Buscar y comandos (Ctrl+K)">Buscar</button><button class="ic" id="tbtn" title="Cambiar tema">Tema</button></div></nav>
 <i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i>
 <div class="wrap">
   <section class="hero">
-    <h1 id="name" aria-label="Tavik"></h1>
+    <div class="hl"><h1 id="name" aria-label="Tavik"></h1>
     <svg class="ul" viewBox="0 0 300 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 C60 2,120 13,180 6 S270 4,297 8"/></svg>
     <div class="say" id="say"></div>
-    <div class="stats" id="stats"></div>
+    <div class="stats" id="stats"></div></div>
+    <div class="mark" id="mark"><img class="inv" src="img/logo.png" alt="El logo de Tavik: una cara seria de ojos cansados"></div>
   </section>
 
-  <div class="bar" id="bar">
+  <div class="pj"><div class="bar" id="proyectos">
     <div class="r">
       <input class="srch" id="q" type="search" placeholder="Buscar un proyecto  ( / )" aria-label="Buscar">
       <select class="ic" id="sort" aria-label="Ordenar"><option value="dest">Destacados</option><option value="rec">Más recientes</option><option value="star">Más estrellas</option><option value="az">Nombre</option></select>
@@ -118,9 +174,16 @@ footer a{cursor:pointer;text-decoration:underline}
     <div class="chips" id="chips"></div>
   </div>
 
-  <main class="grid" id="grid" aria-live="polite"></main>
+  <main class="grid" id="grid" aria-live="polite"></main></div>
 
-  <section class="about sheet" id="about"></section>
+  <section class="perfil" id="perfil">
+    <div class="ph"><h2>Perfil</h2><p class="mut">La persona detrás de Tavik.</p></div>
+    <div class="pgrid">
+      <div class="sheet ficha"><div class="oc" id="oc" title="Tócame"><div class="bub" id="bub"></div><img class="inv" id="ocimg" src="img/vark.png" alt="Vark, un dibujo de palito con la cabeza en círculo"></div><h3 id="fname">Vark</h3><div class="fk" id="fk"></div></div>
+      <div class="sheet dlg"><div class="dtag" id="dtag">Vark</div><p id="dtxt" aria-live="polite"></p><div class="ops" id="dops"></div><p class="hint">Toca a Vark para que te cuente algo.</p></div>
+    </div>
+    <div class="hago" id="hago"></div>
+  </section>
   <footer id="foot"></footer>
 </div>
 
@@ -131,6 +194,9 @@ footer a{cursor:pointer;text-decoration:underline}
 </div>
 <div class="ov" id="ov"><div class="sheet big" id="big" role="dialog" aria-modal="true"></div></div>
 <div id="toast"></div>
+<div class="ov" id="pal"><div class="sheet pal"><input id="pq" placeholder="Escribe un comando o un proyecto" autocomplete="off"><div id="pl"></div></div></div>
+<i id="cur"></i><i id="rg"></i>
+<div id="intro"><img class="inv" src="img/logo.png" alt=""></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -142,9 +208,22 @@ const ago=d=>{if(!d)return'';const s=(Date.now()-new Date(d))/864e5;if(s<1)retur
 
 /* ===== Datos por defecto (si no existe proyectos.json) ===== */
 const DEF={
- perfil:{nombre:'Tavik',frases:['Bots, apps y experimentos hechos a mano.','Todo lo que construyo vive aquí.','Cada proyecto, una hoja nueva.'],
-  bio:'Construyo bots de WhatsApp, reproductores de música y herramientas que uso todos los días. Esta página reúne todo en un solo lugar y se actualiza sola con mi GitHub.',
-  links:[{t:'GitHub',u:'https://github.com/kaisznes'}]},
+ perfil:{nombre:'Tavik',autor:'Vark',frases:['Bots, apps y experimentos hechos a mano.','Todo lo que construyo vive aquí.','Cada proyecto, una hoja nueva.'],
+  bio:'Soy Vark. Detrás de la marca Tavik hago bots de WhatsApp, reproductores de música y herramientas.',
+  links:[{t:'GitHub',u:'https://github.com/kaisznes'}],
+  ficha:[['Nombre','Vark'],['Marca','Tavik'],['Hace','Bots, música y herramientas'],['Vive en','GitHub, sin servidor'],['Estado','Construyendo algo nuevo']],
+  hago:[{icono:'🤖',titulo:'Bots',texto:'Automatizan WhatsApp: stickers, descargas y juegos.',filtro:'Bot'},{icono:'🎧',titulo:'Música',texto:'Reproductores que se instalan y siguen sonando.',filtro:'App'},{icono:'🛠',titulo:'Herramientas',texto:'Utilidades pequeñas que resuelven cosas del día.',filtro:'Herramienta'},{icono:'✦',titulo:'Lo que venga',texto:'Cada proyecto nuevo se suma solo a esta página.'}],
+  idle:['Psst… toca mi cara.','¿Ya probaste el modo Tinta?','Prueba Ctrl + K.','¿Seguimos hablando?'],
+  curiosidades:['Mi cara es un círculo y la marca tiene una cara seria. Sí, hay un patrón.','Si algo no funciona, lo apago y lo prendo. Si sigue igual, culpo al caché.','Tavik Music tiene mezclador de dos decks. Sí, me emocioné.','El bot hace stickers, descargas y juegos. Todavía no me hace el desayuno.','Soy un dibujo de palito, pero tengo muchos repositorios.','Cada hoja de esta página es un proyecto. Algunas están arrugadas, pero funcionan.'],
+  dialogos:{
+   inicio:{t:'Hola, soy Vark. Detrás de Tavik hay un palito con la cabeza en círculo. Ese soy yo.',m:'salto',o:[['¿Qué es Tavik?','tavik'],['¿Qué haces?','hago'],['Enséñame tus proyectos','@proyectos'],['Cuéntame algo','curio']]},
+   tavik:{t:'Tavik es mi marca. Esa cara seria de la esquina es su firma: si la ves en un bot, un reproductor o una herramienta, lo hice yo.',m:'asiente',o:[['¿Por qué esa cara?','cara'],['¿Qué haces?','hago'],['Volver','inicio']]},
+   cara:{t:'Porque un bot no sonríe hasta que funciona. Cuando funciona sigue igual de serio, pero por dentro celebra.',m:'aplasta',o:[['Jaja, otra más','curio'],['Volver','inicio']]},
+   hago:{t:'Hago bots de WhatsApp, reproductores de música y herramientas para mi día a día. Ahora mismo hay {n} proyectos en esta página: {bots} bots y {apps} apps.',m:'salto',o:[['Enséñamelos','@proyectos'],['¿Algo más?','mas'],['Volver','inicio']]},
+   mas:{t:'Todo vive en GitHub, gratis y sin servidor. Lo que haga mañana aparece aquí solo: basta con crear el repositorio.',m:'asiente',o:[['¿Cómo lo agrego yo?','agregar'],['Volver','inicio']]},
+   agregar:{t:'En proyectos.json pongo una línea con el nombre del repositorio y la hoja aparece. También puedo usar el modo editor desde Personalizar.',m:'asiente',o:[['Abrir Personalizar','@ajustes'],['Volver','inicio']]},
+   curio:{t:'@random',m:'gira',o:[['Otra más','curio'],['Cambiar de tema','@tema'],['Volver','inicio']]}
+  }},
  github:{usuario:'kaisznes',ocultar:[]},
  proyectos:[
   {id:'tavikbot',nombre:'Tavik Bot',icono:'🤖',tipo:'Bot',estado:'Activo',destacado:true,version:'3.5.0',repo:'kaisznes/TavikBot',url:'https://kaisznes.github.io/TavikBot/',
@@ -158,11 +237,11 @@ const DEF={
  ]};
 
 /* ===== Estado ===== */
-const PD={theme:'paper',font:'serif',dens:'cozy',anim:!matchMedia('(prefers-reduced-motion:reduce)').matches,tilt:true,messy:true,grain:true,float:true,auto:true,forks:false,edit:false};
+const PD={theme:'paper',font:'serif',dens:'cozy',anim:!matchMedia('(prefers-reduced-motion:reduce)').matches,tilt:true,messy:true,grain:true,float:true,auto:true,forks:false,edit:false,paper:'plain',size:'m',cursor:false,sound:false,idle:true};
 let P={...PD,...jget('tk_p',{})},L=jget('tk_l',{items:{},hide:{}}),view=jget('tk_v','grid');
 let cfg=DEF,repos=[],all=[],q='',tag='Todos',sortBy='dest',ghOk=null;
 
-function applyP(){const d=document.documentElement.dataset;d.theme=P.theme;d.font=P.font;d.dens=P.dens;d.anim=P.anim?'on':'off';d.grain=P.grain?'on':'off';d.float=P.float?'on':'off';d.edit=P.edit?'on':'off';
+function applyP(){const d=document.documentElement.dataset;d.theme=P.theme;d.font=P.font;d.dens=P.dens;d.anim=P.anim?'on':'off';d.grain=P.grain?'on':'off';d.float=P.float?'on':'off';d.edit=P.edit?'on':'off';d.paper=P.paper;d.size=P.size;d.cursor=P.cursor?'on':'off';
  document.querySelector('meta[name=theme-color]').content=P.theme==='ink'?'#000':'#e9e9e9';jset('tk_p',P)}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
 
@@ -174,7 +253,7 @@ async function load(){
  if(u&&(P.auto||(cfg.proyectos||[]).some(p=>p.repo))){const k='tk_gh_'+u,c=jget(k,null);
   if(c&&Date.now()-c.t<36e5){repos=c.r;ghOk=true}
   else{try{const r=await fetch('https://api.github.com/users/'+u+'/repos?per_page=100&sort=pushed');if(!r.ok)throw 0;repos=(await r.json()).map(slim);jset(k,{t:Date.now(),r:repos});ghOk=true}catch(e){repos=c?c.r:[];ghOk=!!c}}}
- build();hero();render();about();openHash();
+ build();hero();render();perfil();openHash();
 }
 const fill=(p,r)=>({descripcion:r.description||'',url:r.homepage||(r.has_pages?`https://${r.owner.login}.github.io/${r.name}/`:''),etiquetas:[r.language,...(r.topics||[])].filter(Boolean),estrellas:r.stargazers_count,forks:r.forks_count,actualizado:r.pushed_at,lenguaje:r.language,...p});
 function build(){
@@ -226,8 +305,8 @@ function reveal(){const cs=$$('.card');if(!P.anim){cs.forEach(c=>c.classList.add
 
 /* ===== Hoja de detalle ===== */
 const big=$('#big');
-const open=html=>{big.innerHTML=html;big.style.animation='none';big.offsetHeight;big.style.animation='';$('#ov').classList.add('open');big.scrollTop=0};
-function closeOv(){$('#ov').classList.remove('open');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+const open=html=>{snd();big.innerHTML=html;big.style.animation='none';big.offsetHeight;big.style.animation='';$('#ov').classList.add('open');big.scrollTop=0};
+function closeOv(){$$('.ov').forEach(o=>o.classList.remove('open'));if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function openP(id){const p=all.find(x=>x.id===id);if(!p)return;history.replaceState(null,'','#'+id);
  const gh=p.repo?`https://github.com/${p.repo}`:'';
  open(`<div class="ico" style="font-size:44px;filter:grayscale(1)">${esc(p.icono||'📄')}</div><h2>${esc(p.nombre)}</h2>
@@ -241,8 +320,8 @@ function openP(id){const p=all.find(x=>x.id===id);if(!p)return;history.replaceSt
 const openHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)openP(h)};
 
 /* ===== Personalizar ===== */
-const SEG=[['theme','Hoja',[['paper','Papel'],['ink','Tinta']]],['font','Letra',[['serif','Serif'],['sans','Sans'],['type','Máquina']]],['dens','Densidad',[['cozy','Cómoda'],['tight','Compacta']]]];
-const OPT=[['anim','Animaciones'],['tilt','Inclinación 3D al pasar el cursor'],['messy','Hojas ligeramente desordenadas'],['grain','Grano de papel'],['float','Hojas flotantes de fondo'],['auto','Traer mis repositorios de GitHub'],['forks','Incluir forks'],['edit','Modo editor']];
+const SEG=[['theme','Hoja',[['paper','Papel'],['ink','Tinta']]],['paper','Papel de las hojas',[['plain','Liso'],['dots','Puntos'],['grid','Cuadrícula']]],['size','Tamaño de letra',[['s','Chica'],['m','Normal'],['l','Grande']]],['font','Letra',[['serif','Serif'],['sans','Sans'],['type','Máquina']]],['dens','Densidad',[['cozy','Cómoda'],['tight','Compacta']]]];
+const OPT=[['anim','Animaciones'],['tilt','Inclinación 3D al pasar el cursor'],['messy','Hojas ligeramente desordenadas'],['grain','Grano de papel'],['float','Hojas flotantes de fondo'],['auto','Traer mis repositorios de GitHub'],['forks','Incluir forks'],['cursor','Cursor de tinta (computadora)'],['sound','Sonido de papel'],['idle','Vark habla solo'],['edit','Modo editor']];
 function settings(){open(`<h2>Personalizar</h2><p class="mut">Se guarda en este dispositivo.</p>
  ${SEG.map(([k,n,o])=>`<div class="opt"><span>${n}</span><div class="seg" data-k="${k}">${o.map(([v,t])=>`<button data-v="${v}" class="${P[k]===v?'on':''}">${t}</button>`).join('')}</div></div>`).join('')}
  ${OPT.map(([k,n])=>`<div class="opt"><span>${n}</span><input class="sw" type="checkbox" data-o="${k}" ${P[k]?'checked':''} aria-label="${n}"></div>`).join('')}
@@ -267,13 +346,46 @@ function exportJSON(){const base=(cfg.proyectos||[]).map(p=>({...p,id:p.id||slug
  return JSON.stringify({perfil:cfg.perfil,github:{...cfg.github,ocultar:oc},proyectos:base.filter(p=>!L.hide[p.id])},null,2)}
 const saveL=()=>{jset('tk_l',L);build();render()};
 
-/* ===== Sobre mí y pie ===== */
-function about(){const p=cfg.perfil;$('#about').innerHTML=`<h2>Sobre ${esc(p.nombre)}</h2><p>${esc(p.bio||'')}</p><div class="links">${(p.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`;
- $('#foot').innerHTML=`<span>${new Date().getFullYear()} ${esc(p.nombre)}. Hecho con papel y tinta.</span><span>${ghOk===false?'Sin conexión a GitHub':ghOk?'Sincronizado con GitHub':''}</span><a id="pr">Imprimir</a><a id="up">Subir</a>`}
+/* ===== Perfil y diálogo de Vark ===== */
+const pick=a=>a[Math.floor(Math.random()*a.length)],cntBy=t=>all.filter(p=>p.tipo===t).length;
+const fm=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>({n:all.length,bots:cntBy('Bot'),apps:cntBy('App'),herr:cntBy('Herramienta')})[k]??m);
+let typeD,inV=false;
+function perfil(){const p=cfg.perfil,a=p.autor||'Vark';
+ $('#fname').textContent=a;$('#dtag').textContent=a;
+ $('#fk').innerHTML=(p.ficha||[]).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+ $('#hago').innerHTML=(p.hago||[]).map((h,i)=>{const n=h.filtro?cntBy(h.filtro):all.length;return`<div class="sheet hc" tabindex="0" data-h="${i}"><div class="ico">${esc(h.icono)}</div><h3>${esc(h.titulo)}</h3><p>${esc(h.texto)}</p><b>${n} ${n===1?'proyecto':'proyectos'}</b></div>`}).join('');
+ $('#foot').innerHTML=`<span>${new Date().getFullYear()} ${esc(a)}. Hecho con papel y tinta para ${esc(p.nombre)}.</span><span>${ghOk===false?'Sin conexión a GitHub':ghOk?'Sincronizado con GitHub':''}</span>${(p.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}<a id="pr">Imprimir</a><a id="up">Subir</a>`;
+ say('inicio')}
+function mood(m){const i=$('#ocimg');i.className='inv';if(!m||!P.anim)return;void i.offsetWidth;i.className='inv m-'+m}
+function say(id){const D=cfg.perfil.dialogos||{},d=D[id]||D.inicio;if(!d)return;clearTimeout(typeD);
+ const t=fm(d.t==='@random'?pick(cfg.perfil.curiosidades||['…']):d.t),el=$('#dtxt');$('#dops').innerHTML='';mood(d.m);
+ const ops=()=>{el.classList.remove('t');$('#dops').innerHTML=(d.o||[['Volver','inicio']]).map(([l,n])=>`<button class="btn ghost" data-d="${esc(n)}">${esc(l)}</button>`).join('')};
+ if(!P.anim){el.textContent=t;return ops()}
+ el.classList.add('t');let i=0;(function f(){el.textContent=t.slice(0,++i);if(i%4===0)snd(1.7);if(i<t.length)typeD=setTimeout(f,17);else ops()})()}
+function act(a){if(a==='@proyectos')go('proyectos');else if(a==='@tema')setP('theme',P.theme==='ink'?'paper':'ink');else if(a==='@ajustes')settings()}
+const go=id=>id==='top'?scrollTo({top:0,behavior:'smooth'}):($('#'+id)||document.body).scrollIntoView({behavior:'smooth'});
+const setP=(k,v)=>{P[k]=v;applyP();hero();render()};
+let ac;function snd(f=1){if(!P.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=Math.floor(ac.sampleRate*.07),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=2200*f;g.gain.value=.22;s.connect(fl);fl.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+
+/* ===== Paleta de comandos (Ctrl+K) ===== */
+let pi=0,pit=[];
+function pal(){const o=$('#pal');if(o.classList.contains('open'))return o.classList.remove('open');$$('.ov').forEach(x=>x.classList.remove('open'));o.classList.add('open');$('#pq').value='';pl('');$('#pq').focus()}
+function pl(s){s=s.toLowerCase();const A=[['Hablar con Vark','Perfil',()=>go('perfil')],['Ver proyectos','Ir a la lista',()=>go('proyectos')],['Cambiar tema','Papel o Tinta',()=>setP('theme',P.theme==='ink'?'paper':'ink')],['Personalizar','Ajustes',settings],['Alternar modo editor','Agregar proyectos',()=>setP('edit',!P.edit)],['Imprimir','Versión en papel',()=>print()],['Subir','Inicio',()=>go('top')]];
+ pit=[...A,...all.map(p=>[p.nombre,'Proyecto',()=>openP(p.id)])].filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(s)).slice(0,8);pi=0;
+ $('#pl').innerHTML=pit.map((x,j)=>`<div class="pi${j?'':' on'}" data-j="${j}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')||'<div class="pi mut">Sin resultados</div>'}
+const runP=j=>{const x=pit[j];if(!x)return;$('#pal').classList.remove('open');x[2]()};
+const markP=()=>$$('#pl .pi').forEach((e,j)=>e.classList.toggle('on',j===pi));
 
 /* ===== Eventos ===== */
 document.addEventListener('click',e=>{const t=e.target;
- if(t.closest('[data-close]')||t.id==='ov')return closeOv();
+ if(t.closest('[data-close]')||t.id==='ov'||t.id==='pal')return closeOv();
+ const gg=t.closest('[data-go]');if(gg)return go(gg.dataset.go);
+ const dd=t.closest('[data-d]');if(dd){snd();const n=dd.dataset.d;return n[0]==='@'?act(n):say(n)}
+ const hc=t.closest('[data-h]');if(hc){const h=(cfg.perfil.hago||[])[+hc.dataset.h];if(h&&h.filtro){tag=h.filtro;render()}return go('proyectos')}
+ const pj=t.closest('.pi[data-j]');if(pj)return runP(+pj.dataset.j);
+ if(t.closest('#oc')){mood(pick(['salto','tiembla','gira','aplasta','asiente']));return say('curio')}
+ if(t.closest('#kbtn'))return pal();if(t.closest('#tbtn')){snd();return setP('theme',P.theme==='ink'?'paper':'ink')}
  const ed=t.closest('[data-e]');if(ed)return form(ed.dataset.e);
  const c=t.closest('.card');if(c&&!t.closest('.eb'))return openP(c.dataset.id);
  const ch=t.closest('.chip');if(ch){tag=ch.dataset.t;return render()}
@@ -298,7 +410,7 @@ $('#e-new').onclick=()=>form();
 $('#e-rst').onclick=()=>{L={items:{},hide:{}};saveL();toast('Cambios locales borrados')};
 $('#e-exp').onclick=async()=>{const j=exportJSON();try{await navigator.clipboard.writeText(j)}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='proyectos.json';a.click();toast('proyectos.json copiado y descargado. Súbelo a GitHub.')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();return pal()}if(e.key==='Escape')closeOv();if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}
  if(e.key==='Enter'&&document.activeElement.classList.contains('card'))openP(document.activeElement.dataset.id)});
 addEventListener('hashchange',()=>{location.hash?openHash():$('#ov').classList.remove('open')});
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%'},{passive:true});
@@ -307,6 +419,19 @@ grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c|
  c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*10+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*10+'deg')});
 grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 
+$('#pq').oninput=e=>pl(e.target.value);
+$('#pq').onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();pi=Math.min(pit.length-1,pi+1);markP()}else if(e.key==='ArrowUp'){e.preventDefault();pi=Math.max(0,pi-1);markP()}else if(e.key==='Enter')runP(pi)};
+/* nav activa, parallax del logo y de Vark, cursor de tinta, intro, Vark habla solo */
+addEventListener('scroll',()=>{let a='';['proyectos','perfil','hago'].forEach(id=>{const e=$('#'+id);if(e&&e.getBoundingClientRect().top<innerHeight*.4)a=id});$$('.nl a').forEach(l=>l.classList.toggle('on',l.dataset.go===a))},{passive:true});
+const mk=$('#mark'),oc=$('#oc'),cur=$('#cur'),rg=$('#rg');let cx=0,cy=0,rx=0,ry=0;
+addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;if(e.pointerType!=='mouse')return;
+ const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;mk.style.setProperty('--mx',dx*16+'px');mk.style.setProperty('--my',dy*12+'px');mk.style.setProperty('--mr',dx*7+'deg');
+ const b=oc.getBoundingClientRect();oc.querySelector('img').style.setProperty('--ocx',Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width-.5))*12+'deg');oc.querySelector('img').style.setProperty('--ocy',-Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height-.5))*6+'deg');
+ if(P.cursor){cur.style.transform=`translate(${cx}px,${cy}px)`;rg.classList.toggle('h',!!e.target.closest('a,button,.card,[data-go],.hc,#oc,select,input,.pi'))}});
+(function lp(){if(P.cursor){rx+=(cx-rx)*.2;ry+=(cy-ry)*.2;rg.style.transform=`translate(${rx}px,${ry}px)`}requestAnimationFrame(lp)})();
+new IntersectionObserver(es=>inV=es[0].isIntersecting).observe(oc);
+setInterval(()=>{if(!P.idle||!inV||$('#ov').classList.contains('open'))return;const c=cfg.perfil,b=$('#bub');b.textContent=pick([...(c.idle||[]),...(c.curiosidades||[])]);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),4200)},9000);
+const intro=$('#intro');if(P.anim&&!sessionStorage.getItem('tk_i')){sessionStorage.setItem('tk_i',1);intro.addEventListener('animationend',e=>{if(e.animationName==='lift')intro.remove()})}else intro.remove();
 applyP();load();
 </script>
 </body>
