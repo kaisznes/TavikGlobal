@@ -1,0 +1,61 @@
+{
+  "perfil": {
+    "nombre": "Tavik",
+    "frases": [
+      "Bots, apps y experimentos hechos a mano.",
+      "Todo lo que construyo vive aquí.",
+      "Cada proyecto, una hoja nueva."
+    ],
+    "bio": "Construyo bots de WhatsApp, reproductores de música y herramientas que uso todos los días. Esta página reúne todo en un solo lugar y se actualiza sola con mi GitHub.",
+    "links": [
+      { "t": "GitHub", "u": "https://github.com/kaisznes" }
+    ]
+  },
+  "github": {
+    "usuario": "kaisznes",
+    "ocultar": []
+  },
+  "proyectos": [
+    {
+      "id": "tavikbot",
+      "nombre": "Tavik Bot",
+      "icono": "🤖",
+      "tipo": "Bot",
+      "estado": "Activo",
+      "destacado": true,
+      "version": "3.5.0",
+      "repo": "kaisznes/TavikBot",
+      "url": "https://kaisznes.github.io/TavikBot/",
+      "descripcion": "Bot de WhatsApp para grupos: stickers, descargas, juegos y herramientas.",
+      "detalle": "Corre en Termux desde tu teléfono. Convierte imágenes y videos en stickers, descarga audio y video de varias redes, y trae juegos, relaciones y moderación para grupos.",
+      "caracteristicas": [
+        "Stickers de imagen, video y con audio",
+        "Descargas de YouTube, TikTok, X e Instagram",
+        "Texto a voz, traducción y conversión a MP3",
+        "Juegos, relaciones y diversión",
+        "Moderación y administración de grupos"
+      ],
+      "etiquetas": ["WhatsApp", "Node.js", "Python", "Termux"]
+    },
+    {
+      "id": "tavikmusic",
+      "nombre": "Tavik Music",
+      "icono": "🎧",
+      "tipo": "App",
+      "estado": "Activo",
+      "destacado": true,
+      "repo": "kaisznes/TavikMusic",
+      "url": "https://kaisznes.github.io/TavikMusic/",
+      "descripcion": "Reproductor de música instalable con ecualizador, letras y mezclador.",
+      "detalle": "App web que se instala como aplicación. Guarda tu biblioteca en el teléfono y funciona sin servidor.",
+      "caracteristicas": [
+        "Ecualizador y visualizador de audio",
+        "Letras sincronizadas y modo karaoke",
+        "Mezclador de dos decks con crossfader",
+        "Buscador de música gratis (Creative Commons)",
+        "Video en portadas y perfil, temas y estadísticas"
+      ],
+      "etiquetas": ["PWA", "JavaScript", "Música"]
+    }
+  ]
+}

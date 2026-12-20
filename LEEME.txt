@@ -1,0 +1,56 @@
+TAVIK HUB · tu página de proyectos
+==================================
+
+ARCHIVOS
+  index.html       La página (no hace falta tocarla).
+  proyectos.json   Aquí agregas y editas tus proyectos.
+
+CÓMO PUBLICARLA (gratis)
+  1. En GitHub crea un repositorio llamado  kaisznes.github.io
+     (así tu página queda en https://kaisznes.github.io/ ).
+     Si prefieres otro nombre, queda en https://kaisznes.github.io/NOMBRE/
+  2. Sube index.html y proyectos.json.
+  3. Settings > Pages > Source: "Deploy from a branch" > main > / (root).
+
+CÓMO AGREGAR UN PROYECTO NUEVO
+  Opción A (automática): crea el repositorio en GitHub y listo.
+    La página trae sola todos tus repositorios públicos
+    (sin forks) y los muestra. Se actualiza cada hora.
+
+  Opción B (la más corta): en proyectos.json agrega UNA línea
+    dentro de "proyectos":
+      { "repo": "kaisznes/MiNuevoBot" }
+    El nombre, la descripción, el lenguaje y la página se llenan solos.
+
+  Opción C (completa): copia un bloque de ejemplo y cambia los datos:
+      {
+        "nombre": "Mi Nuevo Bot",
+        "icono": "🤖",
+        "tipo": "Bot",            (Bot, App, Web, Juego, Herramienta...)
+        "estado": "Beta",         (Activo, Beta, En pausa, Archivado)
+        "destacado": false,
+        "repo": "kaisznes/MiNuevoBot",
+        "url": "https://kaisznes.github.io/MiNuevoBot/",
+        "descripcion": "Frase corta que sale en la hoja.",
+        "detalle": "Texto largo que sale al abrir la hoja.",
+        "caracteristicas": ["Una cosa", "Otra cosa"],
+        "etiquetas": ["Node.js", "WhatsApp"]
+      }
+    Cuida las comas entre bloques y que el último no lleve coma.
+
+  Opción D (desde la página, sin escribir JSON): botón "Personalizar",
+    activa "Modo editor", usa "Nuevo proyecto", y al terminar toca
+    "Exportar proyectos.json". Sube ese archivo a GitHub reemplazando
+    el anterior y listo (lo que hagas en el editor solo se ve en tu
+    dispositivo hasta que lo exportes y lo subas).
+
+OCULTAR UN PROYECTO
+  En proyectos.json, dentro de "github":
+      "ocultar": ["nombre-del-repo"]
+
+CAMBIAR TU NOMBRE, FRASES, BIO Y ENLACES
+  Se editan arriba, en "perfil" de proyectos.json.
+
+ATAJOS
+  /      buscar          Esc    cerrar una hoja
+  Cada proyecto tiene enlace directo:  tu-pagina/#tavikbot

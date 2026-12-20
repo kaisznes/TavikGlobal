@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tavik · Proyectos</title>
+<meta name="description" content="Todos los proyectos de Tavik: bots, apps y experimentos.">
+<meta name="theme-color" content="#e9e9e9">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#e9e9e9;--sheet:#fff;--ink:#000;--mut:#666;--line:#d4d4d4;--sh:0 1px 1px rgba(0,0,0,.07),0 10px 28px rgba(0,0,0,.1);--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--type:'Courier Prime','Courier New',monospace;--disp:var(--serif);--body:var(--sans);--pad:22px;--gap:22px}
+[data-theme=ink]{--desk:#000;--sheet:#0f0f0f;--ink:#fff;--mut:#9b9b9b;--line:#2c2c2c;--sh:0 0 0 1px #2a2a2a,0 12px 30px rgba(0,0,0,.7)}
+[data-font=sans]{--disp:var(--sans)}[data-font=type]{--disp:var(--type);--body:var(--type)}
+[data-dens=tight]{--pad:15px;--gap:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--desk);color:var(--ink);font:400 16px/1.6 var(--body);min-height:100vh;padding:env(safe-area-inset-top) 0 90px;transition:background .5s,color .5s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+[data-theme=ink] body::before{mix-blend-mode:screen;opacity:.07}
+[data-grain=off] body::before{display:none}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ink);z-index:90}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px;position:relative;z-index:2}
+.fl{position:fixed;z-index:1;width:84px;height:112px;background:var(--sheet);box-shadow:var(--sh);border-radius:3px;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.fl:nth-child(1){left:6%;top:12%}.fl:nth-child(2){right:8%;top:20%;animation-duration:23s;width:64px;height:88px}.fl:nth-child(3){left:14%;top:62%;animation-duration:26s}.fl:nth-child(4){right:12%;top:70%;animation-duration:20s}.fl:nth-child(5){left:48%;top:8%;animation-duration:29s;width:52px;height:70px}
+@keyframes drift{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(40px,-60px) rotate(10deg)}}
+[data-float=off] .fl{display:none}
+.hero{padding:clamp(48px,11vw,110px) 0 28px}
+h1{font:400 clamp(72px,19vw,200px)/.88 var(--disp);letter-spacing:-.03em}
+h1 .l{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotate(6deg);filter:blur(6px)}}
+.ul{display:block;width:min(420px,70%);height:14px;margin-top:4px;overflow:visible}
+.ul path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s .9s forwards ease}
+@keyframes draw{to{stroke-dashoffset:0}}
+.say{font:400 clamp(20px,3.6vw,30px)/1.3 var(--disp);margin-top:22px;min-height:1.4em}
+.say::after{content:"";display:inline-block;width:2px;height:1em;background:var(--ink);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px}
+.stats div{background:var(--sheet);box-shadow:var(--sh);padding:12px 18px;border-radius:3px;min-width:104px}
+.stats b{display:block;font:400 34px/1 var(--disp)}.stats span{font-size:.82rem;color:var(--mut)}
+.bar{position:relative;top:0;z-index:40;margin:26px -18px 24px;padding:12px 18px;background:var(--desk);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.bar{position:sticky}}
+.bar .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.srch{flex:1 1 220px;background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:10px 14px;box-shadow:var(--sh)}
+.btn{background:var(--ink);color:var(--sheet);border:1px solid var(--ink);border-radius:3px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.96)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ic{background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:9px 12px;cursor:pointer;box-shadow:var(--sh)}
+.ic.on{background:var(--ink);color:var(--sheet)}
+select.ic{padding:9px 8px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ink);border-radius:99px;padding:4px 14px;background:transparent;cursor:pointer;font-size:.88rem}
+.chip.on{background:var(--ink);color:var(--sheet)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--gap)}
+.grid.list{grid-template-columns:1fr}
+.sheet{position:relative;background:var(--sheet);box-shadow:var(--sh);border-radius:3px;padding:var(--pad)}
+.sheet::after{content:"";position:absolute;top:0;right:0;width:28px;height:28px;background:linear-gradient(225deg,var(--desk) 50%,var(--line) 50%);border-bottom-left-radius:5px}
+.card{cursor:pointer;opacity:0;--ty:34px;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) rotate(var(--rot,0deg)) translateY(var(--ty));transition:opacity .7s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;display:flex;flex-direction:column;gap:8px}
+.card.in{opacity:1;--ty:0px}.card.in:hover{--ty:-7px;--rot:0deg!important}
+.card .ico{font-size:34px;filter:grayscale(1);line-height:1}
+.card h3{font:400 30px/1.05 var(--disp)}
+.card p{color:var(--mut);font-size:.95rem;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.foot{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:.82rem;color:var(--mut);flex-wrap:wrap}
+.st{background:var(--ink);color:var(--sheet);border-radius:2px;padding:0 8px;font-size:.78rem}.st.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.star{position:absolute;top:14px;right:42px;font-size:.78rem;border:1px solid var(--ink);padding:0 8px;border-radius:2px;transform:rotate(4deg)}
+.eb{display:none;gap:6px}[data-edit=on] .eb{display:flex}
+.list .card{flex-direction:row;align-items:center;flex-wrap:wrap}.list .card p{flex:1 1 240px}
+.empty{padding:50px 0;text-align:center;color:var(--mut);font:400 26px var(--disp);grid-column:1/-1}
+.about{margin-top:60px;max-width:640px}.about h2,.big h2{font:400 40px/1 var(--disp);margin-bottom:12px}
+.about p{margin-bottom:14px}.links{display:flex;gap:14px;flex-wrap:wrap}
+footer{padding:50px 0 20px;color:var(--mut);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer a{cursor:pointer;text-decoration:underline}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.open{display:flex}
+.big{width:100%;max-width:560px;max-height:88vh;overflow:auto;animation:turn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes turn{from{opacity:0;transform:perspective(1100px) rotateX(-16deg) translateY(50px)}}
+.big .mut,.mut{color:var(--mut)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:16px 0;font-size:.9rem}.meta span{color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.big ul{padding-left:20px;margin:10px 0}
+.big label{display:block;margin-bottom:10px;font-size:.88rem;color:var(--mut)}
+.big input:not([type=checkbox]),.big select{display:block;width:100%;margin-top:4px;background:transparent;border:1px solid var(--line);border-radius:3px;padding:9px 10px;color:var(--ink)}
+.big .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big label.chk{display:flex;gap:8px;color:var(--ink)}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}.seg button{background:transparent;border:0;padding:5px 12px;cursor:pointer}.seg button.on{background:var(--ink);color:var(--sheet)}
+.sw{appearance:none;width:42px;height:24px;border:1px solid var(--ink);border-radius:99px;position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .25s}
+.sw:checked{background:var(--ink)}.sw:checked::after{transform:translateX(18px);background:var(--sheet)}
+#ebar{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;display:none;gap:8px;background:var(--sheet);box-shadow:var(--sh);padding:8px;border-radius:4px}
+[data-edit=on] #ebar{display:flex}
+#toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--sheet);padding:9px 18px;border-radius:3px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+[data-anim=off] *{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important}
+[data-anim=off] .ul path{stroke-dashoffset:0}
+@media print{.bar,.fl,#ebar,.eb,footer a,#prog{display:none!important}body{background:#fff;color:#000}body::before{display:none}.card{opacity:1!important;transform:none!important;box-shadow:none;border:1px solid #000;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i>
+<div class="wrap">
+  <section class="hero">
+    <h1 id="name" aria-label="Tavik"></h1>
+    <svg class="ul" viewBox="0 0 300 14" preserveAspectRatio="none"><path pathLength="1" d="M3 9 C60 2,120 13,180 6 S270 4,297 8"/></svg>
+    <div class="say" id="say"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="bar" id="bar">
+    <div class="r">
+      <input class="srch" id="q" type="search" placeholder="Buscar un proyecto  ( / )" aria-label="Buscar">
+      <select class="ic" id="sort" aria-label="Ordenar"><option value="dest">Destacados</option><option value="rec">Más recientes</option><option value="star">Más estrellas</option><option value="az">Nombre</option></select>
+      <button class="ic" id="vw" title="Cambiar vista">Vista</button>
+      <button class="ic" id="cfgb">Personalizar</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+
+  <section class="about sheet" id="about"></section>
+  <footer id="foot"></footer>
+</div>
+
+<div id="ebar">
+  <button class="btn" id="e-new">Nuevo proyecto</button>
+  <button class="btn ghost" id="e-exp">Exportar proyectos.json</button>
+  <button class="btn ghost" id="e-rst">Deshacer cambios</button>
+</div>
+<div class="ov" id="ov"><div class="sheet big" id="big" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const jget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ago=d=>{if(!d)return'';const s=(Date.now()-new Date(d))/864e5;if(s<1)return'hoy';if(s<2)return'ayer';if(s<30)return'hace '+Math.floor(s)+' días';if(s<365){const m=Math.floor(s/30);return'hace '+m+(m>1?' meses':' mes')}const a=Math.floor(s/365);return'hace '+a+(a>1?' años':' año')};
+
+/* ===== Datos por defecto (si no existe proyectos.json) ===== */
+const DEF={
+ perfil:{nombre:'Tavik',frases:['Bots, apps y experimentos hechos a mano.','Todo lo que construyo vive aquí.','Cada proyecto, una hoja nueva.'],
+  bio:'Construyo bots de WhatsApp, reproductores de música y herramientas que uso todos los días. Esta página reúne todo en un solo lugar y se actualiza sola con mi GitHub.',
+  links:[{t:'GitHub',u:'https://github.com/kaisznes'}]},
+ github:{usuario:'kaisznes',ocultar:[]},
+ proyectos:[
+  {id:'tavikbot',nombre:'Tavik Bot',icono:'🤖',tipo:'Bot',estado:'Activo',destacado:true,version:'3.5.0',repo:'kaisznes/TavikBot',url:'https://kaisznes.github.io/TavikBot/',
+   descripcion:'Bot de WhatsApp para grupos: stickers, descargas, juegos y herramientas.',
+   detalle:'Corre en Termux desde tu teléfono. Convierte imágenes y videos en stickers, descarga audio y video de varias redes, y trae juegos, relaciones y moderación para grupos.',
+   caracteristicas:['Stickers de imagen, video y con audio','Descargas de YouTube, TikTok, X e Instagram','Texto a voz, traducción y conversión a MP3','Juegos, relaciones y diversión','Moderación y administración de grupos'],etiquetas:['WhatsApp','Node.js','Python','Termux']},
+  {id:'tavikmusic',nombre:'Tavik Music',icono:'🎧',tipo:'App',estado:'Activo',destacado:true,repo:'kaisznes/TavikMusic',url:'https://kaisznes.github.io/TavikMusic/',
+   descripcion:'Reproductor de música instalable con ecualizador, letras y mezclador.',
+   detalle:'App web que se instala como aplicación. Guarda tu biblioteca en el teléfono y funciona sin servidor.',
+   caracteristicas:['Ecualizador y visualizador de audio','Letras sincronizadas y modo karaoke','Mezclador de dos decks con crossfader','Buscador de música gratis (Creative Commons)','Video en portadas y perfil, temas y estadísticas'],etiquetas:['PWA','JavaScript','Música']}
+ ]};
+
+/* ===== Estado ===== */
+const PD={theme:'paper',font:'serif',dens:'cozy',anim:!matchMedia('(prefers-reduced-motion:reduce)').matches,tilt:true,messy:true,grain:true,float:true,auto:true,forks:false,edit:false};
+let P={...PD,...jget('tk_p',{})},L=jget('tk_l',{items:{},hide:{}}),view=jget('tk_v','grid');
+let cfg=DEF,repos=[],all=[],q='',tag='Todos',sortBy='dest',ghOk=null;
+
+function applyP(){const d=document.documentElement.dataset;d.theme=P.theme;d.font=P.font;d.dens=P.dens;d.anim=P.anim?'on':'off';d.grain=P.grain?'on':'off';d.float=P.float?'on':'off';d.edit=P.edit?'on':'off';
+ document.querySelector('meta[name=theme-color]').content=P.theme==='ink'?'#000':'#e9e9e9';jset('tk_p',P)}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+
+/* ===== Carga: proyectos.json + GitHub ===== */
+const slim=r=>({name:r.name,full_name:r.full_name,description:r.description,homepage:r.homepage,has_pages:r.has_pages,language:r.language,topics:r.topics,stargazers_count:r.stargazers_count,forks_count:r.forks_count,pushed_at:r.pushed_at,fork:r.fork,owner:{login:r.owner.login}});
+async function load(){
+ try{const r=await fetch('proyectos.json',{cache:'no-store'});if(r.ok){const j=await r.json();cfg={...DEF,...j,perfil:{...DEF.perfil,...j.perfil},github:{...DEF.github,...j.github}}}}catch(e){}
+ const u=cfg.github.usuario;repos=[];
+ if(u&&(P.auto||(cfg.proyectos||[]).some(p=>p.repo))){const k='tk_gh_'+u,c=jget(k,null);
+  if(c&&Date.now()-c.t<36e5){repos=c.r;ghOk=true}
+  else{try{const r=await fetch('https://api.github.com/users/'+u+'/repos?per_page=100&sort=pushed');if(!r.ok)throw 0;repos=(await r.json()).map(slim);jset(k,{t:Date.now(),r:repos});ghOk=true}catch(e){repos=c?c.r:[];ghOk=!!c}}}
+ build();hero();render();about();openHash();
+}
+const fill=(p,r)=>({descripcion:r.description||'',url:r.homepage||(r.has_pages?`https://${r.owner.login}.github.io/${r.name}/`:''),etiquetas:[r.language,...(r.topics||[])].filter(Boolean),estrellas:r.stargazers_count,forks:r.forks_count,actualizado:r.pushed_at,lenguaje:r.language,...p});
+function build(){
+ const by={};repos.forEach(r=>by[r.full_name.toLowerCase()]=r);
+ const hide=new Set([...(cfg.github.ocultar||[]).map(x=>String(x).toLowerCase()),...Object.keys(L.hide)]);
+ const used=new Set();let out=[];
+ (cfg.proyectos||[]).forEach(p=>{p={...p};const r=p.repo&&by[p.repo.toLowerCase()];if(r){used.add(r.full_name.toLowerCase());p=fill(p,r)}p.nombre=p.nombre||(p.repo||'').split('/').pop();p.id=p.id||slug(p.nombre);out.push(p)});
+ if(P.auto)repos.forEach(r=>{const k=r.full_name.toLowerCase();if(used.has(k)||(r.fork&&!P.forks)||hide.has(r.name.toLowerCase()))return;out.push(fill({id:slug(r.name),nombre:r.name,auto:1,repo:r.full_name,estado:'Activo',tipo:'Repositorio'},r))});
+ Object.entries(L.items).forEach(([id,o])=>{const i=out.findIndex(x=>x.id===id);if(i>=0)out[i]={...out[i],...o};else out.push({...o,id,local:1})});
+ all=out.filter(p=>!hide.has(p.id)&&!hide.has(String(p.nombre).toLowerCase()));
+}
+
+/* ===== Hero ===== */
+let typeT;
+function hero(){
+ const n=cfg.perfil.nombre||'Tavik';document.title=n+' · Proyectos';
+ $('#name').innerHTML=[...n].map((c,i)=>`<span class="l" style="animation-delay:${i*.08}s">${esc(c)}</span>`).join('');
+ const fr=cfg.perfil.frases||[],el=$('#say');clearTimeout(typeT);
+ if(!P.anim||!fr.length){el.textContent=fr[0]||'';return}
+ let i=0,j=0,del=false;(function tick(){const s=fr[i%fr.length];el.textContent=s.slice(0,j);
+  if(!del&&j===s.length){del=true;return typeT=setTimeout(tick,1800)}
+  if(del&&j===0){del=false;i++}j+=del?-1:1;typeT=setTimeout(tick,del?22:48)})();
+}
+function stats(){
+ const stars=all.reduce((a,p)=>a+(p.estrellas||0),0),langs=new Set(all.map(p=>p.lenguaje).filter(Boolean)).size;
+ const last=all.map(p=>p.actualizado).filter(Boolean).sort().pop();
+ $('#stats').innerHTML=[[all.length,'proyectos'],[stars,'estrellas'],[langs,'lenguajes']].filter(([n],i)=>i===0||n>0).map(([n,l])=>`<div><b data-n="${n}">0</b><span>${l}</span></div>`).join('')+(last?`<div><b style="font-size:24px;padding-top:6px">${ago(last)}</b><span>última actividad</span></div>`:'');
+ $$('#stats [data-n]').forEach(b=>{const t=+b.dataset.n;if(!P.anim||!t){b.textContent=t;return}let s=null;const f=ts=>{s=s||ts;const k=Math.min(1,(ts-s)/900);b.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+
+/* ===== Lista ===== */
+function render(){
+ const g=$('#grid');g.className='grid'+(view==='list'?' list':'');$('#vw').textContent=view==='list'?'Cuadrícula':'Lista';
+ const cnt={};all.forEach(p=>[p.tipo,...(p.etiquetas||[])].filter(Boolean).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+ const tags=['Todos',...Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0])];if(!tags.includes(tag))tag='Todos';
+ $('#chips').innerHTML=tags.map(t=>`<button class="chip${t===tag?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+ let l=all.filter(p=>(tag==='Todos'||p.tipo===tag||(p.etiquetas||[]).includes(tag))&&(!q||[p.nombre,p.descripcion,p.tipo,...(p.etiquetas||[])].join(' ').toLowerCase().includes(q)));
+ const d=p=>new Date(p.actualizado||0).getTime();
+ l.sort(sortBy==='az'?(a,b)=>a.nombre.localeCompare(b.nombre):sortBy==='star'?(a,b)=>(b.estrellas||0)-(a.estrellas||0):sortBy==='rec'?(a,b)=>d(b)-d(a):(a,b)=>(b.destacado?1:0)-(a.destacado?1:0)||d(b)-d(a));
+ g.innerHTML=l.length?l.map((p,i)=>`<article class="sheet card" tabindex="0" data-id="${esc(p.id)}" style="--rot:${P.messy?((i%3)-1)*.7:0}deg">
+  ${p.destacado?'<span class="star">Destacado</span>':''}<div class="ico">${esc(p.icono||'📄')}</div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion||'Sin descripción todavía.')}</p>
+  <div class="tags">${(p.etiquetas||[]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  <div class="foot"><span class="st${(p.estado||'Activo')==='Activo'?'':' o'}">${esc(p.estado||'Activo')}</span>${p.estrellas?`<span>★ ${p.estrellas}</span>`:''}<span>${ago(p.actualizado)}</span><span class="eb"><button class="ic" data-e="${esc(p.id)}">Editar</button></span></div></article>`).join(''):
+  `<div class="empty">${all.length?'Nada coincide con tu búsqueda.':'Aún no hay proyectos. Agrega el primero en proyectos.json.'}</div>`;
+ stats();reveal();
+}
+function reveal(){const cs=$$('.card');if(!P.anim){cs.forEach(c=>c.classList.add('in'));return}
+ const io=new IntersectionObserver((es)=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.style.transitionDelay=(cs.indexOf(c)%6)*70+'ms';c.classList.add('in');setTimeout(()=>c.style.transitionDelay='',1000);io.unobserve(c)}),{threshold:.12});cs.forEach(c=>io.observe(c))}
+
+/* ===== Hoja de detalle ===== */
+const big=$('#big');
+const open=html=>{big.innerHTML=html;big.style.animation='none';big.offsetHeight;big.style.animation='';$('#ov').classList.add('open');big.scrollTop=0};
+function closeOv(){$('#ov').classList.remove('open');if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function openP(id){const p=all.find(x=>x.id===id);if(!p)return;history.replaceState(null,'','#'+id);
+ const gh=p.repo?`https://github.com/${p.repo}`:'';
+ open(`<div class="ico" style="font-size:44px;filter:grayscale(1)">${esc(p.icono||'📄')}</div><h2>${esc(p.nombre)}</h2>
+ <div class="tags"><span>${esc(p.tipo||'Proyecto')}</span><span>${esc(p.estado||'Activo')}</span>${(p.etiquetas||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <p style="margin-top:14px">${esc(p.detalle||p.descripcion||'')}</p>
+ ${(p.caracteristicas||[]).length?`<ul>${p.caracteristicas.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+ <div class="meta">${[['Versión',p.version],['Lenguaje',p.lenguaje],['Estrellas',p.estrellas],['Forks',p.forks],['Actualizado',ago(p.actualizado)]].filter(x=>x[1]||x[1]===0).map(([k,v])=>`<div><span>${k}</span><br>${esc(v)}</div>`).join('')}</div>
+ <div class="acts">${p.url?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Abrir</a>`:''}${gh?`<a class="btn ghost" href="${gh}" target="_blank" rel="noopener">Ver código</a>`:''}
+ <button class="btn ghost" data-copy="${esc(p.id)}">Copiar enlace</button>${navigator.share?`<button class="btn ghost" data-share="${esc(p.id)}">Compartir</button>`:''}<button class="btn ghost" data-close>Cerrar</button></div>`);
+}
+const openHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)openP(h)};
+
+/* ===== Personalizar ===== */
+const SEG=[['theme','Hoja',[['paper','Papel'],['ink','Tinta']]],['font','Letra',[['serif','Serif'],['sans','Sans'],['type','Máquina']]],['dens','Densidad',[['cozy','Cómoda'],['tight','Compacta']]]];
+const OPT=[['anim','Animaciones'],['tilt','Inclinación 3D al pasar el cursor'],['messy','Hojas ligeramente desordenadas'],['grain','Grano de papel'],['float','Hojas flotantes de fondo'],['auto','Traer mis repositorios de GitHub'],['forks','Incluir forks'],['edit','Modo editor']];
+function settings(){open(`<h2>Personalizar</h2><p class="mut">Se guarda en este dispositivo.</p>
+ ${SEG.map(([k,n,o])=>`<div class="opt"><span>${n}</span><div class="seg" data-k="${k}">${o.map(([v,t])=>`<button data-v="${v}" class="${P[k]===v?'on':''}">${t}</button>`).join('')}</div></div>`).join('')}
+ ${OPT.map(([k,n])=>`<div class="opt"><span>${n}</span><input class="sw" type="checkbox" data-o="${k}" ${P[k]?'checked':''} aria-label="${n}"></div>`).join('')}
+ <div class="acts"><button class="btn ghost" id="rst">Restablecer</button><button class="btn" data-close>Listo</button></div>`)}
+
+/* ===== Editor (guarda en este dispositivo y exporta al repositorio) ===== */
+function form(id){const p=id?all.find(x=>x.id===id)||{}:{};const v=k=>esc(p[k]??'');
+ const sel=(n,l,c)=>`<select name="${n}">${l.map(o=>`<option${o===c?' selected':''}>${o}</option>`).join('')}</select>`;
+ open(`<h2>${id?'Editar proyecto':'Nuevo proyecto'}</h2><form id="f" data-id="${esc(id||'')}">
+ <label>Nombre<input name="nombre" required value="${v('nombre')}"></label>
+ <div class="row"><label>Ícono (emoji)<input name="icono" maxlength="4" value="${v('icono')}"></label><label>Versión<input name="version" value="${v('version')}"></label></div>
+ <label>Descripción corta<input name="descripcion" value="${v('descripcion')}"></label>
+ <label>Enlace de la página<input name="url" type="url" placeholder="https://..." value="${v('url')}"></label>
+ <label>Repositorio (usuario/nombre)<input name="repo" placeholder="kaisznes/MiProyecto" value="${v('repo')}"></label>
+ <label>Etiquetas separadas por coma<input name="etiquetas" value="${esc((p.etiquetas||[]).join(', '))}"></label>
+ <div class="row"><label>Tipo${sel('tipo',['Bot','App','Web','Juego','Herramienta','Repositorio','Otro'],p.tipo||'App')}</label><label>Estado${sel('estado',['Activo','Beta','En pausa','Archivado'],p.estado||'Activo')}</label></div>
+ <label class="chk"><input type="checkbox" name="destacado" ${p.destacado?'checked':''}> Destacado</label>
+ <div class="acts"><button class="btn" type="submit">Guardar</button>${id?'<button class="btn ghost" type="button" id="hid">Ocultar</button>':''}<button class="btn ghost" type="button" data-close>Cancelar</button></div></form>`)}
+function exportJSON(){const base=(cfg.proyectos||[]).map(p=>({...p,id:p.id||slug(p.nombre||p.repo)}));
+ Object.entries(L.items).forEach(([id,o])=>{const b=base.find(x=>x.id===id);if(b)Object.assign(b,o);else base.push({id,...o})});
+ const oc=[...new Set([...(cfg.github.ocultar||[]),...Object.keys(L.hide)])];
+ return JSON.stringify({perfil:cfg.perfil,github:{...cfg.github,ocultar:oc},proyectos:base.filter(p=>!L.hide[p.id])},null,2)}
+const saveL=()=>{jset('tk_l',L);build();render()};
+
+/* ===== Sobre mí y pie ===== */
+function about(){const p=cfg.perfil;$('#about').innerHTML=`<h2>Sobre ${esc(p.nombre)}</h2><p>${esc(p.bio||'')}</p><div class="links">${(p.links||[]).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}</div>`;
+ $('#foot').innerHTML=`<span>${new Date().getFullYear()} ${esc(p.nombre)}. Hecho con papel y tinta.</span><span>${ghOk===false?'Sin conexión a GitHub':ghOk?'Sincronizado con GitHub':''}</span><a id="pr">Imprimir</a><a id="up">Subir</a>`}
+
+/* ===== Eventos ===== */
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-close]')||t.id==='ov')return closeOv();
+ const ed=t.closest('[data-e]');if(ed)return form(ed.dataset.e);
+ const c=t.closest('.card');if(c&&!t.closest('.eb'))return openP(c.dataset.id);
+ const ch=t.closest('.chip');if(ch){tag=ch.dataset.t;return render()}
+ const cp=t.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'#'+cp.dataset.copy);return toast('Enlace copiado')}
+ const sh=t.closest('[data-share]');if(sh){const p=all.find(x=>x.id===sh.dataset.share);navigator.share({title:p.nombre,text:p.descripcion,url:location.origin+location.pathname+'#'+p.id}).catch(()=>{});return}
+ const sg=t.closest('.seg button');if(sg){P[sg.parentNode.dataset.k]=sg.dataset.v;applyP();hero();render();return settings()}
+ if(t.id==='rst'){P={...PD};applyP();hero();render();return settings()}
+ if(t.id==='hid'){L.hide[$('#f').dataset.id]=1;saveL();closeOv();return toast('Proyecto oculto')}
+ if(t.id==='pr')return print();if(t.id==='up')return scrollTo({top:0});
+});
+document.addEventListener('change',e=>{const o=e.target.dataset.o;if(!o)return;P[o]=e.target.checked;applyP();
+ if(o==='auto'||o==='forks'){load()}else{hero();render()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='f')return;e.preventDefault();const f=new FormData(e.target),o={};
+ for(const [k,v] of f.entries())if(String(v).trim()!=='')o[k]=String(v).trim();o.destacado=f.has('destacado');
+ o.etiquetas=(o.etiquetas||'').split(',').map(s=>s.trim()).filter(Boolean);const id=e.target.dataset.id||slug(o.nombre);
+ L.items[id]={...(L.items[id]||{}),...o};delete L.hide[id];saveL();closeOv();toast('Guardado en este dispositivo. Exporta para publicarlo.')});
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('#sort').onchange=e=>{sortBy=e.target.value;render()};
+$('#vw').onclick=()=>{view=view==='list'?'grid':'list';jset('tk_v',view);render()};
+$('#cfgb').onclick=settings;
+$('#e-new').onclick=()=>form();
+$('#e-rst').onclick=()=>{L={items:{},hide:{}};saveL();toast('Cambios locales borrados')};
+$('#e-exp').onclick=async()=>{const j=exportJSON();try{await navigator.clipboard.writeText(j)}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='proyectos.json';a.click();toast('proyectos.json copiado y descargado. Súbelo a GitHub.')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}
+ if(e.key==='Enter'&&document.activeElement.classList.contains('card'))openP(document.activeElement.dataset.id)});
+addEventListener('hashchange',()=>{location.hash?openHash():$('#ov').classList.remove('open')});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%'},{passive:true});
+const grid=$('#grid');
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||!P.tilt||e.pointerType!=='mouse')return;const b=c.getBoundingClientRect();
+ c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*10+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*10+'deg')});
+grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+
+applyP();load();
+</script>
+</body>
+</html>
