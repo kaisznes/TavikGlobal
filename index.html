@@ -259,12 +259,24 @@ html.sd-open #side button{animation:sdi .4s calc(var(--i,0)*22ms) both}@keyframe
 html[data-perf=low]::before,[data-perf=low] body::before,[data-perf=low] body::after,[data-perf=low] .fl,[data-perf=low] .pyt{display:none!important}
 [data-perf=low] #code{animation:none}[data-perf=low]{--sh:0 1px 2px rgba(0,0,0,.25)}
 [data-perf=low][data-theme=python] :is(.btn,.chip,.nl a,.gt button,.seg button,.tg button,.tabs button,.fab){animation:none}
+
+/* ===== PYTHON v2: ventanas de editor, flotación inclinada, errores en terminal ===== */
+@keyframes pyfl{from{transform:translateY(0) rotate(var(--tr,0deg))}to{transform:translateY(-5px) rotate(calc(var(--tr,0deg)*-1))}}
+@keyframes pysh{from{transform:translateY(0) rotate(var(--tr,0deg))}to{transform:translateY(-7px) rotate(calc(var(--tr,0deg)*-.6))}}
+[data-theme=python] .sheet{padding-top:calc(var(--pad) + 18px);border-radius:8px;background-repeat:no-repeat;background-image:radial-gradient(circle at 14px 12px,#e5412d 4px,transparent 5px),radial-gradient(circle at 30px 12px,#ffd43b 4px,transparent 5px),radial-gradient(circle at 46px 12px,#4dd17a 4px,transparent 5px);animation:pysh 8s ease-in-out infinite alternate}
+[data-theme=python] .nl a::before{content:"def ";color:#ffd43b}[data-theme=python] .nl a::after{content:"()";color:#4dd17a}
+[data-perf=low][data-theme=python] .sheet{animation:none}
+.pyerr{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:480;width:min(300px,86vw);background:#0b1118;border:1px solid #e5412d;border-left:4px solid #e5412d;border-radius:4px;font:12px/1.5 var(--type);color:#e6edf3;padding:8px 10px;box-shadow:0 8px 24px #0009;animation:pein .4s cubic-bezier(.2,1.4,.4,1);transition:opacity .4s,transform .4s}
+.pyerr b{display:block;color:#ff6b5e}.pyerr i{color:#8b98a5;font-style:normal}.pyerr.x{opacity:0;transform:translateX(30px)}
+@keyframes pein{from{transform:translateX(120%) rotate(6deg);opacity:0}}
+.bh{position:relative;width:min(320px,100%);height:320px;overflow:hidden;border:1px dashed #4b8bbe;margin:10px auto;touch-action:manipulation}.bh span{position:absolute;font-size:28px;cursor:pointer;user-select:none}
+.pgc{display:block;text-decoration:none}
 </style>
 </head>
 <body>
 <pre id="code" aria-hidden="true"></pre><div id="prog"></div>
 <nav id="nav"><button id="mbtn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button><a class="brand" data-go="top"><img class="inv" data-img="logo" alt="Logo de Tavik"><span>Tavik</span></a>
- <div class="nl"><a data-go="inicio" class="on">Inicio</a><a data-go="proyectos">Proyectos</a><a data-go="perfil">Perfil</a><a data-go="juegos">Juegos</a><a data-go="rincon">Rincón</a></div>
+ <div class="nl"><a data-go="inicio" class="on">Inicio</a><a data-go="proyectos">Proyectos</a><a data-go="perfil">Perfil</a><a data-go="juegos">Juegos</a><a data-go="paginas">Páginas</a><a data-go="rincon">Rincón</a></div>
  <div class="nr"><button class="ic" id="kbtn" title="Buscar y comandos (Ctrl+K)">Buscar</button><button class="ic" id="tbtn" title="Cambiar tema">Tema</button></div></nav>
 <i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i><i class="fl"></i>
 <div class="wrap">
@@ -306,7 +318,7 @@ html[data-perf=low]::before,[data-perf=low] body::before,[data-perf=low] body::a
 <div class="sheet"><h3>Visitante</h3><p class="mut" id="vg"></p><input class="fld" id="vn" placeholder="¿Cómo te llamas?" maxlength="24" autocomplete="off"><div class="btns"><button class="btn" id="vsave">Guardar nombre</button><button class="btn ghost" id="vhi">Saludar a Vark</button></div>
 <h3 style="margin-top:22px">Acciones</h3><div class="btns"><a class="btn ghost" id="vgh" target="_blank" rel="noopener">GitHub</a><button class="btn ghost" id="vcp">Copiar enlace</button><button class="btn ghost" id="vsh">Compartir</button><button class="btn" data-fb>Sugerir o reportar</button><button class="btn ghost" data-go="rincon">Ir al Rincón</button></div></div></div></div>
   </section>
-  </div><div class="pg" data-pg="rincon"><div class="ph"><h2>Rincón</h2><p class="mut">Cosas inútiles, hechas con cariño.</p></div>
+  </div><div class="pg" data-pg="paginas"><div class="ph"><h2>Páginas</h2><p class="mut">Otras páginas de Tavik.</p></div><div id="pgs"></div></div><div class="pg" data-pg="rincon"><div class="ph"><h2>Rincón</h2><p class="mut">Cosas inútiles, hechas con cariño.</p></div>
 <div class="two" style="margin-top:0"><div class="sheet"><h3>Generador de excusas</h3><p class="mut">Para cuando algo no funciona.</p><p class="out" id="exo">Pulsa el botón.</p><div class="btns"><button class="btn" id="exb">Dame una excusa</button><button class="btn ghost" data-cp="exo">Copiar</button></div></div>
 <div class="sheet"><h3>Pregúntale al palito</h3><input class="fld" id="bq" placeholder="Escribe tu pregunta…" autocomplete="off"><p class="out" id="bo">…</p><button class="btn" id="bb">Preguntar</button></div></div>
 <div class="two"><div class="sheet"><h3>El botón que no hace nada</h3><p class="out" id="uo">Nada ha pasado todavía.</p><button class="btn" id="ub">No tocar</button> <span class="mut" id="uc"></span></div>
@@ -831,6 +843,42 @@ GM.molestar=()=>{const b=$('#gbox'),A=[['👉','Picar',4,['¡Oye!','Ya, ya, ya�
 (function(){let n=0,t0=0;const f=t=>{if(!t0)t0=t;n++;if(t-t0<1500)requestAnimationFrame(f);else if(n/((t-t0)/1000)<40&&!document.hidden&&!jget('tk_lowfps',0)){jset('tk_lowfps',1);applyP();toast('Modo rendimiento activado (puedes cambiarlo en Personalizar)')}};setTimeout(()=>{if(!document.hidden)requestAnimationFrame(f)},3000)})();
 
 applyP();load();
+
+/* =====================================================================
+   ZONA EDITABLE 1 · PÁGINAS  (copia la plantilla comentada, pégala debajo y rellénala)
+   ===================================================================== */
+const PAGINAS=[
+ {cat:'Bot de WhatsApp',n:'TAVIK Bot · Guía y comandos',d:'Comandos, nuevos diálogos, personalización y animaciones del bot.',u:'index-bot-whatsapp.html'},
+ // {cat:'Categoría',n:'Nombre de la página',d:'Qué es en una línea',u:'archivo.html'},
+];
+/* =====================================================================
+   ZONA EDITABLE 2 · TEXTOS  (el más nuevo va al final; "Ver historial" los lista todos)
+   ===================================================================== */
+const TEXTOS=[
+ {f:'2026-12-20',t:'Texto de ejemplo. Bórralo o edítalo.'},
+ // {f:'AAAA-MM-DD',t:'Tu texto nuevo aquí'},
+];
+/* ===================== FIN DE LAS ZONAS EDITABLES ===================== */
+PGS.push('paginas');PT.paginas='Páginas';
+function pgsRender(){const C={};PAGINAS.forEach(p=>(C[p.cat]=C[p.cat]||[]).push(p));const L=TEXTOS.slice().reverse();
+ $('#pgs').innerHTML=Object.entries(C).map(([c,a])=>`<h3 style="margin:18px 0 10px"># ${esc(c)}</h3><div class="two">${a.map(p=>`<a class="sheet pgc" href="${esc(p.u)}"><h3>${esc(p.n)}</h3><p class="mut">${esc(p.d)}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin:18px 0 10px"># Textos</h3><div class="sheet"><p class="out">${L[0]?esc(L[0].t):'Aún no hay textos.'}</p><div class="btns"><button class="btn" id="hist">Ver historial</button></div></div>`;
+ $('#hist').onclick=()=>open(`<h2>Historial</h2><div style="max-height:55vh;overflow:auto">${L.map(x=>`<p class="mut" style="margin-top:10px">${esc(x.f)}</p><p>${esc(x.t)}</p>`).join('')||'<p class="mut">Vacío.</p>'}</div><div class="acts"><button class="btn" data-close>Cerrar</button></div>`)}
+pgsRender();
+/* ===== Python v2: inclinación aleatoria + errores en terminal ===== */
+const PYE=[['TypeError',"'bug' object is not callable"],['NameError',"name 'cafe' is not defined"],['IndexError','list index out of range'],['ImportError',"cannot import name 'sueño'"],['ValueError','invalid literal for int(): "mañana"'],['RecursionError','maximum recursion depth exceeded'],['KeyError',"'vark'"]];
+function pyTilt(){$$('.btn,.chip,.nl a,.gt button,.sheet,.fab').forEach(e=>{if(!e.style.getPropertyValue('--tr'))e.style.setProperty('--tr',(Math.random()*6-3).toFixed(1)+'deg')})}
+function pyErr(){const [t,m]=pick(PYE),e=document.createElement('div');e.className='pyerr';e.innerHTML=`<b>Traceback (most recent call last):</b><i>File "tavik.py", line ${1+Math.floor(Math.random()*900)}</i><br>${esc(t)}: ${esc(m)}`;const k=()=>{e.classList.add('x');setTimeout(()=>e.remove(),400)};e.onclick=k;document.body.appendChild(e);setTimeout(k,5000)}
+setInterval(()=>{if(P.theme!=='python'||document.hidden||document.documentElement.dataset.perf==='low')return;pyTilt();if($$('.pyerr').length<2&&Math.random()>.35)pyErr()},6000);
+/* ===== Minijuegos nuevos ===== */
+GT.push(['bugs','🐛','Bugs'],['output','🧠','Output']);
+GM.bugs=()=>{const b=$('#gbox');let s=0,v=3,iv;b.innerHTML=`<p class="mut">Bugs: <b id="bs">0</b> · Vidas: <b id="bv">3</b> · Mejor: <b>${jget('tk_bh',0)}</b></p><div class="bh" id="bh"></div>`;const A=$('#bh');
+ const end=()=>{clearInterval(iv);if(jget('tk_bh',0)<s)jset('tk_bh',s);A.innerHTML=`<p class="out" style="padding:40px 12px">Traceback: ${s} bugs aplastados.<br>Pulsa Bugs otra vez para reintentar.</p>`};
+ iv=setInterval(()=>{if(v<=0)return;const e=document.createElement('span');e.textContent=pick(['🐛','🐞','🪲']);e.style.left=Math.random()*85+'%';const an=e.animate([{top:'-12%'},{top:'104%'}],{duration:Math.max(1500,3400-s*50),easing:'linear'});
+  e.onclick=()=>{an.cancel();e.textContent='💥';e.style.pointerEvents='none';setTimeout(()=>e.remove(),150);$('#bs').textContent=++s};
+  an.onfinish=()=>{if(e.textContent==='💥'||v<=0)return;e.remove();$('#bv').textContent=--v;if(v<=0)end()};A.appendChild(e)},650);G.stop=()=>clearInterval(iv)};
+GM.output=()=>{const b=$('#gbox'),Q=[['print(len("tavik"))','5',['4','6']],['print(2**3)','8',['6','9']],['print("a"*3)','aaa',['a3','Error']],['print([1,2,3][-1])','3',['1','Error']],['print(type(3.0))',"<class 'float'>",["<class 'int'>","<class 'str'>"]],['print(bool([]))','False',['True','None']],['print("vark"[::-1])','krav',['vark','Error']]].sort(()=>Math.random()-.5).slice(0,5);let i=0,sc=0;
+ const nx=()=>{if(i>=Q.length){b.innerHTML=`<p class="out">${sc}/${Q.length} correctas. >>> exit()</p>`;return}const [c,r,w]=Q[i],o=[r,...w].sort(()=>Math.random()-.5);b.innerHTML=`<p class="mut">¿Qué imprime? (${i+1}/${Q.length})</p><pre class="out">${esc(c)}</pre><div class="btns">${o.map(x=>`<button class="btn" data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{if(x.dataset.o===r)sc++;toast(x.dataset.o===r?'>>> True':'>>> False  # era '+r);i++;nx()})};nx()};
 </script>
 </body>
 </html>
