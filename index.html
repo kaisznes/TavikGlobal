@@ -648,7 +648,7 @@ function pgHook(p){const v=jget('tk_vp',{});v[p]=1;jset('tk_vp',v);if(PGS.every(
 function clk(){const d=new Date(),h=d.getHours(),g=h<6?'Todavía despierto':h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';$('#clk').textContent=`${g}${P.visitor?', '+P.visitor:''} · ${d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})} · ${d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}`}
 setInterval(clk,20000);
 /* ----- Juegos ----- */
-const G={},GM={},GT=[['reflejos','⚡','Reflejos'],['memoria','🃏','Memoria'],['snake','🐍','Culebra'],['tipeo','⌨️','Tipeo'],['clicker','🖋','Tinta'],['ajedrez','♟','Ajedrez'],['molestar','😤','Molestar'],['g2048','🔢','2048'],['simon','🎵','Simón']];let gsel=null;
+const G={},GM={},GT=[['reflejos','⚡','Reflejos'],['memoria','🃏','Memoria'],['snake','🐍','Culebra'],['tipeo','⌨️','Tipeo'],['clicker','🖋','Tinta'],['ajedrez','♟','Ajedrez'],['molestar','😤','Molestar'],['g2048','🔢','2048'],['simon','🎵','Simón']];GT.push(['bugs','🐛','Bugs'],['output','🧠','Output'],['vf','✅','V o F'],['completa','🧩','Completa']);let gsel=null;
 const bs={get:k=>jget('tk_b',{})[k],set(k,v,low){const o=jget('tk_b',{});if(o[k]==null||(low?v<o[k]:v>o[k])){o[k]=v;jset('tk_b',o);return true}return false}};
 function game(n){G.stop&&G.stop();G.stop=G.key=null;gsel=n;$('#gt').innerHTML=GT.map(([k,i,t])=>`<button data-g="${k}" class="${k===n?'on':''}"><i>${i}</i>${t}</button>`).join('');$('#gbox').innerHTML='';$('#gbox').onclick=$('#gbox').ontouchstart=$('#gbox').ontouchend=null;GM[n]()}
 function recs(){const k=jget('tk_k',{});$('#rec').innerHTML=[[bs.get('rf')?bs.get('rf')+' ms':'—','reflejos'],[bs.get('mem')||'—','memorama (movs)'],[bs.get('sn')||0,'culebra (pts)'],[bs.get('tp')?bs.get('tp')+' ppm':'—','tipeo'],[Math.floor(k.t||0),'gotas de tinta']].map(([v,l])=>`<div class="sheet"><b>${v}</b><span>${l}</span></div>`).join('')}
@@ -842,7 +842,7 @@ GM.molestar=()=>{const b=$('#gbox'),A=[['👉','Picar',4,['¡Oye!','Ya, ya, ya�
 /* ----- Menú lateral ----- */
 (function(){const d=document.createElement('div');d.id='sdb';const sd=document.createElement('aside');sd.id='side';sd.setAttribute('aria-label','Menú');
  const G2=GT.map(([k,i,t])=>`<button data-sg="${k}"><i>${i}</i>${t}</button>`).join('');
- sd.innerHTML=`<h4>Menú</h4><small>Secciones</small>${[['inicio','🏠','Inicio'],['proyectos','📁','Proyectos'],['perfil','🧑','Perfil'],['juegos','🎮','Juegos'],['rincon','🧩','Rincón']].map(([k,i,t])=>`<button data-sgo="${k}"><i>${i}</i>${t}</button>`).join('')}<button data-sx="logros"><i>🏆</i>Logros <span class="mut" id="sdl"></span></button><small>Juegos</small>${G2}<small>Herramientas</small><button data-sx="buscar"><i>🔎</i>Buscar (Ctrl+K)</button><button data-sx="tema"><i>🎨</i>Cambiar tema</button><button data-sx="ajustes"><i>⚙️</i>Personalizar</button><button data-sx="msg"><i>✉️</i>Sugerir o reportar</button><button data-sx="print"><i>🖨</i>Imprimir</button>`;
+ sd.innerHTML=`<h4>Menú</h4><small>Secciones</small>${[['inicio','🏠','Inicio'],['proyectos','📁','Proyectos'],['perfil','🧑','Perfil'],['juegos','🎮','Juegos'],['paginas','📄','Páginas'],['rincon','🧩','Rincón']].map(([k,i,t])=>`<button data-sgo="${k}"><i>${i}</i>${t}</button>`).join('')}<button data-sx="logros"><i>🏆</i>Logros <span class="mut" id="sdl"></span></button><small>Juegos</small>${G2}<small>Herramientas</small><button data-sx="buscar"><i>🔎</i>Buscar (Ctrl+K)</button><button data-sx="tema"><i>🎨</i>Cambiar tema</button><button data-sx="ajustes"><i>⚙️</i>Personalizar</button><button data-sx="msg"><i>✉️</i>Sugerir o reportar</button><button data-sx="print"><i>🖨</i>Imprimir</button>`;
  document.body.append(d,sd);sd.querySelectorAll('button').forEach((x,i)=>x.style.setProperty('--i',i));
  const set=o=>{document.documentElement.classList.toggle('sd-open',o);$('#mbtn').setAttribute('aria-expanded',o);if(o){const n=jget('tk_a',{});$('#sdl').textContent=ACH.filter(x=>n[x[0]]).length+'/'+ACH.length;sd.querySelectorAll('[data-sgo]').forEach(b=>b.classList.toggle('on',b.dataset.sgo===pg))}};
  document.addEventListener('click',e=>{const t=e.target;if(t.closest('#mbtn'))return set(!document.documentElement.classList.contains('sd-open'));if(t.id==='sdb')return set(0);
@@ -867,7 +867,9 @@ const PAGINAS=[
    ZONA EDITABLE 2 · TEXTOS  (el más nuevo va al final; "Ver historial" los lista todos)
    ===================================================================== */
 const TEXTOS=[
- {f:'2026-12-20',t:'Próximamente nuevas paginas'},
+ {f:'2026-12-20',t:'Texto de ejemplo. Bórralo o edítalo.'},
+ {f:'2026-12-21',t:'Segundo ejemplo: cada texto nuevo va en una línea como esta.'},
+ {f:'2026-12-22',t:'Tercer ejemplo. El más nuevo va al final.'},
  // {f:'AAAA-MM-DD',t:'Tu texto nuevo aquí'},
 ];
 /* ===================== FIN DE LAS ZONAS EDITABLES ===================== */
@@ -875,14 +877,13 @@ PGS.push('paginas');PT.paginas='Páginas';
 function pgsRender(){const C={};PAGINAS.forEach(p=>(C[p.cat]=C[p.cat]||[]).push(p));const L=TEXTOS.slice().reverse();
  $('#pgs').innerHTML=Object.entries(C).map(([c,a])=>`<h3 style="margin:18px 0 10px"># ${esc(c)}</h3><div class="two">${a.map(p=>`<a class="sheet pgc" href="${esc(p.u)}"${/^http/.test(p.u)?' target="_blank" rel="noopener"':''}><h3>${esc(p.n)}</h3><p class="mut">${esc(p.d)}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin:18px 0 10px"># Textos</h3><div class="sheet"><p class="out">${L[0]?esc(L[0].t):'Aún no hay textos.'}</p><div class="btns"><button class="btn" id="hist">Ver historial</button></div></div>`;
  $('#hist').onclick=()=>open(`<h2>Historial</h2><div style="max-height:55vh;overflow:auto">${L.map(x=>`<p class="mut" style="margin-top:10px">${esc(x.f)}</p><p>${esc(x.t)}</p>`).join('')||'<p class="mut">Vacío.</p>'}</div><div class="acts"><button class="btn" data-close>Cerrar</button></div>`)}
-pgsRender();
 /* ===== Python v2: inclinación aleatoria + errores en terminal ===== */
 const PYE=[['TypeError',"'bug' object is not callable"],['NameError',"name 'cafe' is not defined"],['IndexError','list index out of range'],['ImportError',"cannot import name 'sueño'"],['ValueError','invalid literal for int(): "mañana"'],['RecursionError','maximum recursion depth exceeded'],['KeyError',"'vark'"]];
 function pyTilt(){$$('.btn,.chip,.nl a,.gt button,.sheet,.fab').forEach(e=>{if(!e.style.getPropertyValue('--tr'))e.style.setProperty('--tr',(Math.random()*6-3).toFixed(1)+'deg')})}
 function pyErr(){const [t,m]=pick(PYE),e=document.createElement('div');e.className='pyerr';e.innerHTML=`<b>Traceback (most recent call last):</b><i>File "tavik.py", line ${1+Math.floor(Math.random()*900)}</i><br>${esc(t)}: ${esc(m)}`;const k=()=>{e.classList.add('x');setTimeout(()=>e.remove(),400)};e.onclick=k;document.body.appendChild(e);setTimeout(k,5000)}
 setInterval(()=>{if(P.theme!=='python'||document.hidden||document.documentElement.dataset.perf==='low')return;pyTilt();if($$('.pyerr').length<2&&Math.random()>.35)pyErr()},6000);
 /* ===== Minijuegos nuevos ===== */
-GT.push(['bugs','🐛','Bugs'],['output','🧠','Output']);
+
 GM.bugs=()=>{const b=$('#gbox');let s=0,v=3,iv;b.innerHTML=`<p class="mut">Bugs: <b id="bs">0</b> · Vidas: <b id="bv">3</b> · Mejor: <b>${jget('tk_bh',0)}</b></p><div class="bh" id="bh"></div>`;const A=$('#bh');
  const end=()=>{clearInterval(iv);if(jget('tk_bh',0)<s)jset('tk_bh',s);A.innerHTML=`<p class="out" style="padding:40px 12px">Traceback: ${s} bugs aplastados.<br>Pulsa Bugs otra vez para reintentar.</p>`};
  iv=setInterval(()=>{if(v<=0)return;const e=document.createElement('span');e.textContent=pick(['🐛','🐞','🪲']);e.style.left=Math.random()*85+'%';const an=e.animate([{top:'-12%'},{top:'104%'}],{duration:Math.max(1500,3400-s*50),easing:'linear'});
@@ -949,7 +950,7 @@ const PYC=[
  [3,()=>[`with open("a.txt") ___ f:\n    t = f.read()`,'as',['in','is','to']]]];
 const pymk=(mode,d,L)=>{if(mode==='cp'){const [c,a,w]=pick(PYC.filter(x=>x[0]<=d))[1]();return{c,a,o:[a,...w]}}
  const cu=MIS_PREGUNTAS.filter(x=>x.d===d);if(cu.length&&Math.random()<.25){const q=pick(cu);return{c:q.c,a:q.a,o:[q.a,...q.w]}}
- const D=(d<3&&Math.random()<(L-1)*.12)?d+1:d,[c,a]=pick(PYG[D])();return{c,a:String(a),o:[String(a),...DIS(a)]}};
+ const D=(d<3&&Math.random()<(L-1)*.12)?d+1:d,[c,a]=pick(PYG[D])();return{c,a:String(a),o:[String(a),...PYX(a)]}};
 function pyQuiz(mode){const b=$('#gbox'),key=d=>mode+d,tt={out:'¿Qué imprime?',vf:'¿Es correcto lo que imprime?',cp:'Completa el código.'}[mode];
  const menu=()=>{b.innerHTML=`<p class="mut">${tt} Elige dificultad:</p><div class="btns">${PYL.map((x,i)=>`<button class="btn" data-d="${i}">${x}</button>`).join('')}</div>`;b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>lv(+x.dataset.d))};
  const lv=d=>{const u=jget('tk_pyl',{})[key(d)]||1;b.innerHTML=`<p class="mut">${PYL[d]}</p><div class="btns">${[1,2,3,4,5].map(n=>`<button class="btn" data-l="${n}"${n>u?' disabled style="opacity:.4"':''}>Nivel ${n}${n===4?' (20)':''}</button>`).join('')}</div><div class="btns"><button class="btn ghost" id="bk">Atrás</button></div>`;b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>run(d,+x.dataset.l));$('#bk').onclick=menu};
@@ -963,10 +964,37 @@ function pyQuiz(mode){const b=$('#gbox'),key=d=>mode+d,tt={out:'¿Qué imprime?'
    b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const v=x.dataset.o,ok=mode==='vf'?(v==='Verdadero')===(sh===q.a):v===q.a;ok?(sc++,st++):st=0;toast(ok?'>>> True':'>>> False  # era '+q.a);i++;nx()})};
   nx()};
  menu()}
-GM.output=()=>pyQuiz('out');GM.vf=()=>pyQuiz('vf');GM.completa=()=>pyQuiz('cp');GT.push(['vf','✅','V o pyf'],['completa','🧩','Completa']);
+GM.output=()=>pyQuiz('out');GM.vf=()=>pyQuiz('vf');GM.completa=()=>pyQuiz('cp');
 /* partículas de Aurora y Sakura */
 setInterval(()=>{if(!['aurora','sakura'].includes(P.theme)||!P.anim||document.hidden||document.documentElement.dataset.perf==='low'||$$('.pyt').length>14)return;const s=document.createElement('span'),k=P.theme==='sakura';s.className='pyt';s.textContent=k?pick(['🌸','✿','❀']):pick(['✦','✧','·']);s.style.cssText=`left:${Math.random()*96}vw;font-size:${10+Math.random()*12}px;color:${k?'#f29bb8':pick(['#7c5cff','#19e3c2','#9ab6ff'])};font-family:system-ui`;document.body.appendChild(s);
  s.animate(k?[{transform:'translate(0,-5vh) rotate(0)',opacity:0},{opacity:.85,offset:.1},{transform:`translate(${Math.random()*160-80}px,105vh) rotate(${Math.random()*360}deg)`,opacity:.6}]:[{transform:'translateY(105vh)',opacity:0},{opacity:.8,offset:.2},{transform:'translateY(-10vh)',opacity:0}],{duration:9000+Math.random()*7000,easing:'linear'}).onfinish=()=>s.remove()},900);
+
+/* =====================================================================
+   ZONA EDITABLE 4 · NOVEDADES y FRASES (cada una tiene su "Ver historial")
+   ===================================================================== */
+const NOVEDADES=[
+ {f:'2026-12-20',t:'Tema Python v2: ventanas de editor, flotación y errores en terminal.'},
+ {f:'2026-12-21',t:'Juegos de Python con 4 dificultades y 5 niveles.'},
+ // {f:'AAAA-MM-DD',t:'Qué cambió en la página'},
+];
+const FRASES=[
+ {f:'Palito',t:'Si funciona, no lo toques.'},
+ {f:'Palito',t:'Es el caché. Siempre es el caché.'},
+ {f:'Palito',t:'Un bug es una función sin documentar.'},
+ // {f:'Quién la dice',t:'La frase'},
+];
+/* ================== FIN ZONA EDITABLE 4 ================== */
+const PCOL=[['Textos',TEXTOS],['Novedades',NOVEDADES],['Frases del palito',FRASES]];
+function pgsRender(){const C={};PAGINAS.forEach(p=>(C[p.cat]=C[p.cat]||[]).push(p));
+ $('#pgs').innerHTML=Object.entries(C).map(([c,a])=>`<h3 style="margin:18px 0 10px"># ${esc(c)}</h3><div class="two">${a.map(p=>`<a class="sheet pgc" href="${esc(p.u)}"${/^http/.test(p.u)?' target="_blank" rel="noopener"':''}><h3>${esc(p.n)}</h3><p class="mut">${esc(p.d)}</p></a>`).join('')}</div>`).join('')
+ +`<h3 style="margin:18px 0 10px"># Colecciones</h3><div class="two">${PCOL.map(([n,a],i)=>`<div class="sheet"><h3>${esc(n)} <span class="mut">(${a.length})</span></h3><p class="out" id="cv${i}">${a.length?esc(a[a.length-1].t):'Aún no hay nada.'}</p><div class="btns"><button class="btn" data-ch="${i}">Ver historial</button><button class="btn ghost" data-cr="${i}">Al azar</button><button class="btn ghost" data-cc="${i}">Copiar</button></div></div>`).join('')}</div><p class="mut" style="margin-top:18px"># página v3.2</p>`}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-ch],[data-cr],[data-cc]');if(!x)return;const i=+(x.dataset.ch??x.dataset.cr??x.dataset.cc),[n,a]=PCOL[i];
+ if(x.dataset.ch!==undefined)open(`<h2>Historial · ${esc(n)}</h2><input class="fld" id="hq" placeholder="Buscar…" autocomplete="off"><div id="hl" style="max-height:50vh;overflow:auto">${[...a].reverse().map(y=>`<div class="hi"><p class="mut" style="margin-top:10px">${esc(y.f)}</p><p>${esc(y.t)}</p></div>`).join('')||'<p class="mut">Vacío.</p>'}</div><div class="acts"><button class="btn" data-close>Cerrar</button></div>`);
+ else if(x.dataset.cr!==undefined){if(a.length)$('#cv'+i).textContent=pick(a).t}
+ else navigator.clipboard.writeText($('#cv'+i).textContent).then(()=>toast('Copiado')).catch(()=>toast('No se pudo copiar'))});
+document.addEventListener('input',e=>{if(e.target.id!=='hq')return;const q=e.target.value.toLowerCase();$$('#hl .hi').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'':'none')});
+pgsRender();
+PL.paginas=['Aquí viven mis otras páginas.','¿Ya probaste el bot de WhatsApp?','Todo lo nuevo se agrega aquí.'];
 </script>
 </body>
 </html>
