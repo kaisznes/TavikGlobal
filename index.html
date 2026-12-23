@@ -379,13 +379,13 @@ const DEF={
    agregar:{t:'En proyectos.json pongo una línea con el nombre del repositorio y la hoja aparece. También puedo usar el modo editor desde Personalizar.',m:'asiente',o:[['Abrir Personalizar','@ajustes'],['Volver','inicio']]},
    curio:{t:'@random',m:'gira',o:[['Otra más','curio'],['Cambiar de tema','@tema'],['Volver','inicio']]}
   }},
- github:{usuario:'kaisznes',ocultar:[]},
+ github:{usuario:'varkgb',ocultar:[]},
  proyectos:[
   {id:'tavikbot',nombre:'Tavik Bot',icono:'🤖',tipo:'Bot',estado:'Activo',destacado:true,version:'3.5.0',repo:'varkgb/TavikBot',url:'https://varkgb.github.io/TavikBot/',
    descripcion:'Bot de WhatsApp para grupos: stickers, descargas, juegos y herramientas.',
    detalle:'Corre en Termux desde tu teléfono. Convierte imágenes y videos en stickers, descarga audio y video de varias redes, y trae juegos, relaciones y moderación para grupos.',
    caracteristicas:['Stickers de imagen, video y con audio','Descargas de YouTube, TikTok, X e Instagram','Texto a voz, traducción y conversión a MP3','Juegos, relaciones y diversión','Moderación y administración de grupos'],etiquetas:['WhatsApp','Node.js','Python','Termux']},
-  {id:'tavikmusic',nombre:'Tavik Music',icono:'🎧',tipo:'App',estado:'Activo',destacado:true,repo:'kaisznes/TavikMusic',url:'https://varkgb.github.io/TavikMusic/',
+  {id:'tavikmusic',nombre:'Tavik Music',icono:'🎧',tipo:'App',estado:'Activo',destacado:true,repo:'varkgb/TavikMusic',url:'https://varkgb.github.io/TavikMusic/',
    descripcion:'Reproductor de música instalable con ecualizador, letras y mezclador.',
    detalle:'App web que se instala como aplicación. Guarda tu biblioteca en el teléfono y funciona sin servidor.',
    caracteristicas:['Ecualizador y visualizador de audio','Letras sincronizadas y modo karaoke','Mezclador de dos decks con crossfader','Buscador de música gratis (Creative Commons)','Video en portadas y perfil, temas y estadísticas'],etiquetas:['PWA','JavaScript','Música']}
@@ -492,7 +492,7 @@ function form(id){const p=id?all.find(x=>x.id===id)||{}:{};const v=k=>esc(p[k]??
  <div class="row"><label>Ícono (emoji)<input name="icono" maxlength="4" value="${v('icono')}"></label><label>Versión<input name="version" value="${v('version')}"></label></div>
  <label>Descripción corta<input name="descripcion" value="${v('descripcion')}"></label>
  <label>Enlace de la página<input name="url" type="url" placeholder="https://..." value="${v('url')}"></label>
- <label>Repositorio (usuario/nombre)<input name="repo" placeholder="kaisznes/MiProyecto" value="${v('repo')}"></label>
+ <label>Repositorio (usuario/nombre)<input name="repo" placeholder="varkgb/MiProyecto" value="${v('repo')}"></label>
  <label>Etiquetas separadas por coma<input name="etiquetas" value="${esc((p.etiquetas||[]).join(', '))}"></label>
  <div class="row"><label>Tipo${sel('tipo',['Bot','App','Web','Juego','Herramienta','Repositorio','Otro'],p.tipo||'App')}</label><label>Estado${sel('estado',['Activo','Beta','En pausa','Archivado'],p.estado||'Activo')}</label></div>
  <label class="chk"><input type="checkbox" name="destacado" ${p.destacado?'checked':''}> Destacado</label>
@@ -861,7 +861,7 @@ applyP();load();
    ZONA EDITABLE 1 · PÁGINAS  (copia la plantilla comentada, pégala debajo y rellénala)
    ===================================================================== */
 const PAGINAS=[
- {cat:'Bot de WhatsApp',n:'TAVIK Bot · Guía y comandos',d:'Comandos, nuevos diálogos, personalización y animaciones del bot.',u:'https://kaisznes.github.io/TavikBot/'},
+ {cat:'Bot de WhatsApp',n:'TAVIK Bot · Guía y comandos',d:'Comandos, nuevos diálogos, personalización y animaciones del bot.',u:'https://varkgb.github.io/TavikBot/'},
  // {cat:'Categoría',n:'Nombre de la página',d:'Qué es en una línea',u:'archivo.html'},
 ];
 /* =====================================================================
@@ -999,25 +999,25 @@ PL.paginas=['Aquí viven mis otras páginas.','¿Ya probaste el bot de WhatsApp?
 
 /* =====================================================================
    ZONA EDITABLE 5 · INICIO: apps/bots destacados y enlaces (aparecen arriba en el inicio)
-   Plantilla app:    {n:'Nombre',d:'Qué es',u:'https://página',r:'https://github.com/kaisznes/Repo'},
+   Plantilla app:    {n:'Nombre',d:'Qué es',u:'https://página',r:'https://github.com/varkgb/Repo'},
    Plantilla enlace: {n:'Texto',u:'https://...'},
    ===================================================================== */
 const DESTACADOS=[
- {n:'TavikBot',d:'Bot de WhatsApp: stickers, descargas y juegos.',u:'https://kaisznes.github.io/TavikBot/',r:'https://github.com/kaisznes/TavikBot'},
- {n:'TavikMusic',d:'Mi app de música.',u:'https://kaisznes.github.io/TavikMusic/',r:'https://github.com/kaisznes/TavikMusic'},
- // {n:'Nombre',d:'Qué es',u:'https://...',r:'https://github.com/kaisznes/...'},
+ {n:'TavikBot',d:'Bot de WhatsApp: stickers, descargas y juegos.',u:'https://varkgb.github.io/TavikBot/',r:'https://github.com/varkgb/TavikBot'},
+ {n:'TavikMusic',d:'Mi app de música.',u:'https://varkgb.github.io/TavikMusic/',r:'https://github.com/varkgb/TavikMusic'},
+ // {n:'Nombre',d:'Qué es',u:'https://...',r:'https://github.com/varkgb/...'},
 ];
 const ENLACES=[
- {n:'GitHub',u:'https://github.com/kaisznes/'},
- {n:'Repo TavikBot',u:'https://github.com/kaisznes/TavikBot'},
- {n:'Repo TavikMusic',u:'https://github.com/kaisznes/TavikMusic'},
+ {n:'GitHub',u:'https://github.com/varkgb/'},
+ {n:'Repo TavikBot',u:'https://github.com/varkgb/TavikBot'},
+ {n:'Repo TavikMusic',u:'https://github.com/varkgb/TavikMusic'},
  // {n:'Texto del enlace',u:'https://...'},
 ];
 /* ================== FIN ZONA EDITABLE 5 ================== */
 function featRender(){const A=(u,t,c)=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
  $('#feat').innerHTML=`<div class="two">${DESTACADOS.map(x=>`<div class="sheet"><h3>${esc(x.n)}</h3><p class="mut">${esc(x.d)}</p><div class="btns">${A(x.u,'Abrir página','btn')}${x.r?A(x.r,'Código','btn ghost'):''}</div></div>`).join('')}</div><div class="btns" style="margin:var(--gap) 0">${ENLACES.map(x=>A(x.u,x.n,'btn ghost')).join('')}</div>`}
 featRender();
-PAGINAS.push({cat:'Apps',n:'TavikMusic',d:'Mi app de música.',u:'https://kaisznes.github.io/TavikMusic/'});pgsRender();
+PAGINAS.push({cat:'Apps',n:'TavikMusic',d:'Mi app de música.',u:'https://varkgb.github.io/TavikMusic/'});pgsRender();
 </script>
 </body>
 </html>
