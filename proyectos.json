@@ -11,7 +11,7 @@
     "links": [
       {
         "t": "GitHub",
-        "u": "https://github.com/kaisznes"
+        "u": "https://github.com/varkgb"
       }
     ],
     "ficha": [
@@ -209,8 +209,8 @@
       "estado": "Activo",
       "destacado": true,
       "version": "3.5.0",
-      "repo": "kaisznes/TavikBot",
-      "url": "https://kaisznes.github.io/TavikBot/",
+      "repo": "varkgb/TavikBot",
+      "url": "https://varkgb.github.io/TavikBot/",
       "descripcion": "Bot de WhatsApp para grupos: stickers, descargas, juegos y herramientas.",
       "detalle": "Corre en Termux desde tu teléfono. Convierte imágenes y videos en stickers, descarga audio y video de varias redes, y trae juegos, relaciones y moderación para grupos.",
       "caracteristicas": [
@@ -234,8 +234,8 @@
       "tipo": "App",
       "estado": "Activo",
       "destacado": true,
-      "repo": "kaisznes/TavikMusic",
-      "url": "https://kaisznes.github.io/TavikMusic/",
+      "repo": "varkgb/TavikMusic",
+      "url": "https://varkgb.github.io/TavikMusic/",
       "descripcion": "Reproductor de música instalable con ecualizador, letras y mezclador.",
       "detalle": "App web que se instala como aplicación. Guarda tu biblioteca en el teléfono y funciona sin servidor.",
       "caracteristicas": [
